@@ -372,3 +372,9 @@ body { font-size: 17px; letter-spacing: 0; }
 .intro__skip:hover { color: var(--white); }
 @media (max-width: 759px) { .intro__stack img { --w: 38vw !important; } }
 .rouge__txt { align-self: center; } @media (min-width: 900px) { .rouge { min-height: 84vh; } .rouge__img { min-height: 84vh; } }
+
+/* home v4: Morrow structure */
+.hero--single .hero__media { grid-template-columns: 1fr !important; }
+.hero--single .hero__media img { display: block !important; object-position: center 35%; }
+.statement { display: grid; gap: 28px; justify-items: start; padding-top: 0; }
+.statement .h-l { max-width: 22ch; }

@@ -3,7 +3,7 @@
 <link rel="icon" href="/assets/media/logo.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/crimson-pro-500-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css">
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v=4">
 <title>Dream &amp; Rave · Gear for the night, hands free</title>
 <meta name="description" content="The D&amp;R Ravebag, fans and tees. Made for the people who stay until the lights come on. Ships from the Netherlands, VAT included.">
 <!-- Preview build: keep out of search until launch. Remove this line (and robots.txt Disallow) on the live domain. -->
@@ -31,24 +31,17 @@
 <div class="intro" id="intro" aria-hidden="true">
   <div class="intro__bar"><img src="/assets/media/logo.svg" alt="" width="58" height="36"><span class="intro__line"><i></i></span><span class="intro__n">000</span></div>
   <div class="intro__stack">
-    <img src="/assets/media/scene-flash.webp" alt="" style="--x:8%;--y:14%;--w:20vw">
-    <img src="/assets/media/scene-crowd.webp" alt="" style="--x:62%;--y:8%;--w:16vw">
-    <img src="/assets/media/scene-arms.webp" alt="" style="--x:30%;--y:52%;--w:18vw">
-    <img src="/assets/media/scene-hands.webp" alt="" style="--x:74%;--y:46%;--w:17vw">
-    <img src="/assets/media/scene-sea.webp" alt="" style="--x:16%;--y:66%;--w:22vw">
-    <img src="/assets/media/scene-fan.webp" alt="" style="--x:48%;--y:20%;--w:16vw">
-    <img class="intro__last" src="/assets/media/hero-photo-2.jpg" alt="" style="--x:41%;--y:34%;--w:18vw">
+    <img src="/assets/media/scene-flash.webp" alt="" style="--x:10%;--y:16%;--w:18vw">
+    <img src="/assets/media/scene-crowd.webp" alt="" style="--x:66%;--y:12%;--w:16vw">
+    <img src="/assets/media/scene-hands.webp" alt="" style="--x:22%;--y:56%;--w:16vw">
+    <img class="intro__last" src="/assets/media/hero-photo-2.jpg" alt="" style="--x:52%;--y:48%;--w:18vw">
   </div>
   <button class="intro__skip" type="button">Skip</button>
 </div>
 <script>if(sessionStorage.getItem('dr-intro')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('no-intro');</script>
 <main id="main">
-  <section class="hero" aria-label="Intro">
-    <div class="hero__media">
-      <img src="/assets/media/hero-photo-1.jpg" alt="" width="900" height="1557" fetchpriority="high">
-      <img src="/assets/media/hero-photo-2.jpg" alt="" width="900" height="880" fetchpriority="high">
-      <img src="/assets/media/hero-photo-3.jpg" alt="" width="900" height="1199">
-    </div>
+  <section class="hero hero--single" aria-label="Intro">
+    <div class="hero__media"><img src="/assets/media/hero-photo-2.jpg" alt="" width="900" height="880" fetchpriority="high"></div>
     <h1 class="hero__type"><span>Hands free.</span><span>Fully in it.</span></h1>
     <div class="hero__copy">
       <span class="label">Drop 001</span>
@@ -62,27 +55,14 @@
   </section>
 
   <section class="section">
-    <div class="section-head"><h2 class="h-m">New arrival</h2><a class="link-u" href="/shop">See the drop</a></div>
-    <div class="grid" data-grid="ravebag,ribbon,tee-001,fan-large"></div>
+    <div class="section-head"><h2 class="h-m">New arrival</h2><a class="link-u" href="/shop">See all</a></div>
+    <div class="grid" data-grid="ravebag,tee-001,tee-002,fan-large"></div>
   </section>
 
-  <section class="rouge" id="manifesto">
-    <div class="rouge__img duo"><img src="/assets/media/scene-fan.webp" alt="A fan snapped open above the crowd in red light" loading="lazy"></div>
-    <div class="rouge__txt rv">
-      <p class="display-red">We don't sell festival accessories.</p>
-      <p>We make tools for people chasing the night. Phone, water, keys on you. Hands up, nothing to hold.</p>
-    </div>
-  </section>
-
-  <section class="section" id="scene">
-    <div class="section-head"><h2 class="h-m">From the floor</h2><a class="link-u" href="https://www.instagram.com/dreamandraveofficial/" rel="noopener">Instagram</a></div>
-    <div class="stagger">
-      <figure class="s1 rv"><img src="/assets/media/scene-arms.webp" alt="Arms up in front of the booth, red light" loading="lazy"></figure>
-      <figure class="s2 rv"><img src="/assets/media/scene-flash.webp" alt="Flash photo of a packed crowd, motion blur" loading="lazy"></figure>
-      <figure class="s3 rv"><img src="/assets/media/scene-hands.webp" alt="Silhouettes with hands raised against the light" loading="lazy"></figure>
-      <figure class="s4 rv"><img src="/assets/media/scene-crowd.webp" alt="A sea of people under red light" loading="lazy"></figure>
-    </div>
+  <section class="section statement" id="manifesto">
+    <p class="h-l">We don't sell festival accessories. We make tools for people chasing the night.</p>
+    <a class="link-u" href="/shop">Take it with you</a>
   </section>
 </main>
-<script src="/assets/products.js"></script><script src="/assets/app.js"></script>
+<script src="/assets/products.js?v=4"></script><script src="/assets/app.js?v=4"></script>
 </body></html>

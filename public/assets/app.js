@@ -27,7 +27,6 @@
     <nav class="nav" aria-label="Main">
       <a href="/"${page === 'home' ? ' aria-current="page"' : ''}>Home</a>
       <a href="/shop"${page === 'shop' || page === 'product' ? ' aria-current="page"' : ''}>Gear</a>
-      <a class="hide-sm" href="/#scene">Scene</a>
       <a class="hide-sm" href="/#manifesto">About</a>
     </nav>
     <button type="button" class="bag-pill" data-cart-open aria-haspopup="dialog">Bag (<span class="cart-count">0</span>)</button>
@@ -60,7 +59,7 @@
         <li><a href="${D.shop}/policies/refund-policy">Returns</a></li>
         <li><a href="${D.shop}/pages/avada-faqs">FAQ</a></li></ul></div>
       <div><h3>D&amp;R</h3><ul>
-        <li><a href="/#manifesto">About</a></li><li><a href="/#scene">Scene</a></li>
+        <li><a href="/#manifesto">About</a></li>
         <li><a href="https://www.instagram.com/dreamandraveofficial/" rel="noopener">Instagram</a></li>
         <li><a href="https://www.tiktok.com/@dreamandraveofficial" rel="noopener">TikTok</a></li></ul></div>
     </div>

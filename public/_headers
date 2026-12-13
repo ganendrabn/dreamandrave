@@ -1,5 +1,11 @@
-/assets/*
-  Cache-Control: public, max-age=86400
+/assets/media/*
+  Cache-Control: public, max-age=604800
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/*.css
+  Cache-Control: public, max-age=300
+/assets/*.js
+  Cache-Control: public, max-age=300
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
