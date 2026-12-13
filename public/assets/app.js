@@ -48,7 +48,7 @@
   </header>`;
   const footer = `
   <section class="foot-photo">
-    <img src="/assets/media/scene-stage.webp" alt="" loading="lazy">
+    <img src="/assets/media/u-stage.webp" alt="" loading="lazy">
     <span class="label">52.3676° N · 4.9041° E</span>
     <p class="h-xl">${t('footPhoto')}</p>
   </section>
@@ -194,7 +194,7 @@
     q.addEventListener('input', () => { show(); const u = new URL(location); q.value ? u.searchParams.set('q', q.value) : u.searchParams.delete('q'); history.replaceState(null, '', u); });
     $('#shop-search').addEventListener('submit', e => { e.preventDefault(); q.blur(); });
     show();
-    const banner = { bags: '/assets/media/scene-bag.webp', clothes: '/assets/media/scene-duo.webp', accessories: '/assets/media/scene-red.webp' }[c] || '/assets/media/scene-booth.webp';
+    const banner = { bags: '/assets/media/scene-bag.webp', clothes: '/assets/media/scene-duo.webp', accessories: '/assets/media/u-room.webp' }[c] || '/assets/media/u-dj.webp';
     $('#shop-banner').src = banner;
   }
 
@@ -328,4 +328,19 @@
   document.addEventListener('submit', e => { if (e.target.matches('[data-news]')) track('newsletter_signup'); });
   const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { rootMargin: '0px 0px -8% 0px' }) : null;
   document.querySelectorAll('.rv').forEach(el => io ? io.observe(el) : el.classList.add('in'));
+})();
+
+/* v9: shrink the cover type so the longest line fits in any language */
+(function () {
+  const h = document.querySelector('.hero__type'); if (!h) return;
+  const fit = () => {
+    h.style.fontSize = '';
+    const vw = document.documentElement.clientWidth, pad = vw * 0.03;
+    let max = 0;
+    h.querySelectorAll('span').forEach(s => { const r = document.createRange(); r.selectNodeContents(s); const b = r.getBoundingClientRect(); max = Math.max(max, b.right); });
+    if (max > vw - pad) h.style.fontSize = (parseFloat(getComputedStyle(h).fontSize) * (vw - pad) / max) + 'px';
+  };
+  const go = () => requestAnimationFrame(fit);
+  (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(go);
+  addEventListener('resize', go); go();
 })();

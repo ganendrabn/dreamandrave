@@ -504,3 +504,5 @@ html { scroll-behavior: smooth; }
 .shop-none { color: var(--silver); font-size: 17px; margin: 8px 0 40px; }
 
 .rev__tr { font-size: 12px; color: var(--grey); font-style: italic; }
+/* v9: keep the cover type inside the viewport in every language */
+@media (max-width: 759px) { .hero__type { font-size: 13.5vw; } .hero__type span:nth-child(2) { transform: translateX(3vw); } }
