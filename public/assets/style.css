@@ -78,7 +78,7 @@ body::after { content: ""; position: fixed; inset: -50%; pointer-events: none; z
 /* buttons / links */
 .link-u { display: inline-flex; align-items: center; gap: 10px; font-size: 15px; letter-spacing: .16em; text-transform: uppercase; color: var(--white); padding-bottom: 4px; border-bottom: 1px solid var(--crimson-hi); transition: gap .25s var(--ease); }
 .link-u:hover { gap: 16px; }
-.btn { display: inline-flex; justify-content: center; align-items: center; min-height: 54px; padding: 0 28px; font-size: 16px; letter-spacing: .16em; text-transform: uppercase; background: var(--white); color: var(--black); transition: background .15s, color .15s; }
+.btn { display: inline-flex; justify-content: center; align-items: center; min-height: 54px; padding: 0 18px; white-space: nowrap; font-size: 16px; letter-spacing: .16em; text-transform: uppercase; background: var(--white); color: var(--black); transition: background .15s, color .15s; }
 .btn:hover { background: var(--crimson); color: var(--white); }
 .btn[disabled] { background: var(--graphite); color: var(--grey); cursor: not-allowed; }
 
