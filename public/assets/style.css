@@ -502,3 +502,5 @@ html { scroll-behavior: smooth; }
 .shop-search input::placeholder { color: var(--grey); }
 .shop-search input::-webkit-search-cancel-button { filter: invert(1); }
 .shop-none { color: var(--silver); font-size: 17px; margin: 8px 0 40px; }
+
+.rev__tr { font-size: 12px; color: var(--grey); font-style: italic; }

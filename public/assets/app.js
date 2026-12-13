@@ -12,9 +12,18 @@
     const m = (sel, attr, val) => { const el = document.querySelector(sel); if (el && val) el.setAttribute(attr, val); };
     m('meta[name="description"]', 'content', desc); m('meta[property="og:title"]', 'content', title); m('meta[name="twitter:title"]', 'content', title);
     m('meta[property="og:description"]', 'content', desc); m('meta[name="twitter:description"]', 'content', desc);
-    const url = location.origin + path; m('link[rel="canonical"]', 'href', url); m('meta[property="og:url"]', 'content', url);
+    const url = I.url(path); m('link[rel="canonical"]', 'href', url); m('meta[property="og:url"]', 'content', url);
     if (image) { m('meta[property="og:image"]', 'content', image); m('meta[name="twitter:image"]', 'content', image); }
+    // one URL per language (?lang=xx), English is x-default
+    document.querySelectorAll('link[rel="alternate"][hreflang], meta[property="og:locale:alternate"]').forEach(e => e.remove());
+    const OG = { en: 'en_GB', de: 'de_DE', fr: 'fr_FR', es: 'es_ES', 'pt-BR': 'pt_BR' };
+    const head = document.head;
+    I.LANGS.forEach(([l]) => { const a = document.createElement('link'); a.rel = 'alternate'; a.hreflang = l; a.href = I.url(path, l); head.appendChild(a); });
+    const xd = document.createElement('link'); xd.rel = 'alternate'; xd.hreflang = 'x-default'; xd.href = I.url(path, 'en'); head.appendChild(xd);
+    m('meta[property="og:locale"]', 'content', OG[I.lang]);
+    I.LANGS.filter(([l]) => l !== I.lang).forEach(([l]) => { const e = document.createElement('meta'); e.setAttribute('property', 'og:locale:alternate'); e.content = OG[l]; head.appendChild(e); });
   };
+  const PAGE_META = { home: ['mHomeT', 'mHomeD', '/'], faq: ['mFaqT', 'mFaqD', '/faq'], orders: ['mOdT', 'mOdD', '/order-delivery'], 404: ['m404T', 'nfH', '/404'] };
   const ld = obj => { const s = document.createElement('script'); s.type = 'application/ld+json'; s.textContent = JSON.stringify(obj); document.head.appendChild(s); };
   const track = (event, data = {}) => window.dataLayer.push({ event, ...data });
 
@@ -38,8 +47,8 @@
     </div>
   </header>`;
   const footer = `
-  <section class="foot-photo" aria-label="Freedom in Motion">
-    <img src="/assets/media/scene-stage.webp" alt="Packed room facing a stage under the lights" loading="lazy">
+  <section class="foot-photo">
+    <img src="/assets/media/scene-stage.webp" alt="" loading="lazy">
     <span class="label">52.3676° N · 4.9041° E</span>
     <p class="h-xl">${t('footPhoto')}</p>
   </section>
@@ -53,7 +62,7 @@
           <input type="hidden" name="contact[tags]" value="newsletter">
           <label class="sr-only" for="news-email">${t('email')}</label>
           <input id="news-email" type="email" name="contact[email]" placeholder="${t('email')}" required autocomplete="email">
-          <button type="submit" aria-label="Sign up">→</button>
+          <button type="submit" aria-label="${t('signUp')}">→</button>
         </form>
       </div>
       <div><h3>${t('gear')}</h3><ul>
@@ -97,6 +106,8 @@
   document.body.insertAdjacentHTML('afterbegin', header);
   document.body.insertAdjacentHTML('beforeend', footer);
   I.apply();
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', t(el.dataset.i18nAria)));
+  if (PAGE_META[page]) { const [tk, dk, path] = PAGE_META[page]; setMeta(t(tk), t(dk), path); }
 
   /* ---------- language + currency: two inline selects ---------- */
   document.querySelectorAll('[data-set]').forEach(s => s.addEventListener('change', () => I.set({ [s.dataset.set]: s.value })));
@@ -121,7 +132,7 @@
       total += f.v.price * l.q;
       return `<div class="line"><img src="${img(f.p.images[0], 200)}" alt="">
         <div><div class="line__name">${esc(f.p.name)}</div><div class="label">${f.v.title === 'Default' ? '' : esc(f.v.title)}</div>
-        <div class="qty"><button data-q="${l.id}" data-d="-1" aria-label="One less">−</button><span>${l.q}</span><button data-q="${l.id}" data-d="1" aria-label="One more">+</button></div></div>
+        <div class="qty"><button data-q="${l.id}" data-d="-1" aria-label="${t('oneLess')}">−</button><span>${l.q}</span><button data-q="${l.id}" data-d="1" aria-label="${t('oneMore')}">+</button></div></div>
         <span>${eur(f.v.price * l.q)}</span></div>`;
     }).join('') : `<p class="label" style="padding:24px 0">${t('empty')}</p>`;
     $('#cart-total').textContent = eur(total);
@@ -163,13 +174,13 @@
     const c = new URLSearchParams(location.search).get('c') || 'all';
     const titles = { all: t('allGear'), bags: t('bags'), accessories: t('accessories'), clothes: t('clothes') };
     $('#shop-title').textContent = titles[c] || t('allGear');
-    const descs = { bags: 'The D&R Ravebag. Phone, water, keys on you, hands free all night. VAT included, delivered across Europe.', accessories: 'Fans, ribbons, carabiners and bottlecaps for the Ravebag and the floor. VAT included, delivered across Europe.', clothes: 'D&R tees. Black, heavy, oversized, made for the floor.' };
-    if (c !== 'all') setMeta((titles[c] || t('allGear')) + ' · Dream & Rave', descs[c], '/shop?c=' + c);
+    const descs = { all: t('mShopD'), bags: t('mBagsD'), accessories: t('mAccD'), clothes: t('mClothesD') };
+    setMeta((titles[c] || t('allGear')) + ' · Dream & Rave', descs[c] || descs.all, c === 'all' ? '/shop' : '/shop?c=' + c);
     document.querySelectorAll('.tabs a').forEach(a => { if ((a.dataset.c) === c) a.setAttribute('aria-current', 'page'); });
     const list = D.products.filter(p => c === 'all' || p.cat === c);
     const grid = $('#shop-grid'), q = $('#shop-q'), none = $('#shop-none');
     const norm = x => String(x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-    const hay = p => norm([p.name, p.cat, p.label, p.line, p.story, (p.specs || []).flat().join(' '), p.variants.map(v => v.title).join(' ')].join(' '));
+    const hay = p => norm([p.name, t(p.cat), p._en.name, p._en.line, p._en.story, p.cat, p.line, p.story, (p.specs || []).flat().join(' '), p.variants.map(v => v.title).join(' ')].join(' '));
     const show = () => {
       const words = norm(q.value).split(/\s+/).filter(Boolean);
       const hits = words.length ? list.filter(p => words.every(w => hay(p).includes(w))) : list;
@@ -194,16 +205,16 @@
     const pimg = p.images[0] ? (p.images[0].startsWith('/') ? location.origin + p.images[0] : D.img(p.images[0], 1200)) : null;
     setMeta(p.name + ' · Dream & Rave', `${p.line} ${p.story}`.replace(/\s+/g, ' ').slice(0, 155), '/product?p=' + p.handle, pimg);
     ld({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: location.origin + '/' },
-      { '@type': 'ListItem', position: 2, name: 'Gear', item: location.origin + '/shop' },
-      { '@type': 'ListItem', position: 3, name: p.name, item: location.origin + '/product?p=' + p.handle } ] });
+      { '@type': 'ListItem', position: 1, name: t('home'), item: I.url('/') },
+      { '@type': 'ListItem', position: 2, name: t('gear'), item: I.url('/shop') },
+      { '@type': 'ListItem', position: 3, name: p.name, item: I.url('/product?p=' + p.handle) } ] });
     track('view_item', { handle: p.handle });
     const live = p.variants.length > 0;
     const opts = p.variants.map((v, i) => `<option value="${v.id}" ${v.soldOut ? 'disabled' : ''} ${i === p.variants.findIndex(x => !x.soldOut) ? 'selected' : ''}>${esc(v.title)}${v.soldOut ? ' · ' + t('gone') : ''}</option>`).join('');
     $('#pdp').innerHTML = `
-      <div class="pdp__gallery">${p.images.map((s, i) => `<img src="${img(s, 1400)}" alt="${esc(p.name)}, photo ${i + 1}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}>`).join('')}</div>
+      <div class="pdp__gallery">${p.images.map((s, i) => `<img src="${img(s, 1400)}" alt="${esc(p.name)} ${i + 1}/${p.images.length}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}>`).join('')}</div>
       <div class="pdp__info">
-        <span class="label">${esc(p.label)} · ${esc(p.cat)}</span>
+        <span class="label">${p.label.startsWith('DROP') ? esc(p.label) + ' · ' : ''}${esc(t(p.cat))}</span>
         <div class="pdp__title" style="margin-top:10px"><h1>${esc(p.name)}</h1><span class="pdp__price" id="pdp-price">${eur(p.price)}</span></div>
         <p class="pdp__line">${esc(p.line)}</p>
         <p class="pdp__story">${esc(p.story)}</p>
@@ -225,8 +236,8 @@
     $('#add').addEventListener('click', () => live && window.DRcart.add(cur()));
     // Product schema
     if (p.price != null) {
-      const ld = { '@context': 'https://schema.org', '@type': 'Product', name: p.name, image: p.images.map(s => s.startsWith('/') ? location.origin + s : s), description: p.story, brand: { '@type': 'Brand', name: 'Dream & Rave' },
-        sku: p.handle, offers: { '@type': 'AggregateOffer', offerCount: p.variants.length, url: location.origin + '/product?p=' + p.handle, priceCurrency: 'EUR', lowPrice: Math.min(...p.variants.map(v => v.price)), highPrice: Math.max(...p.variants.map(v => v.price)), availability: 'https://schema.org/InStock' } };
+      const ld = { '@context': 'https://schema.org', '@type': 'Product', name: p.name, image: p.images.map(s => s.startsWith('/') ? location.origin + s : s), description: p.story, inLanguage: I.lang, brand: { '@type': 'Brand', name: 'Dream & Rave' },
+        sku: p.handle, offers: { '@type': 'AggregateOffer', offerCount: p.variants.length, url: I.url('/product?p=' + p.handle), priceCurrency: 'EUR', lowPrice: Math.min(...p.variants.map(v => v.price)), highPrice: Math.max(...p.variants.map(v => v.price)), availability: 'https://schema.org/InStock' } };
       const s = document.createElement('script'); s.type = 'application/ld+json'; s.textContent = JSON.stringify(ld); document.head.appendChild(s);
     }
     $('#more').innerHTML = D.products.filter(x => x.handle !== p.handle && x.price != null).slice(0, 4).map(card).join('');
@@ -235,13 +246,16 @@
 
   /* ---------- reviews (real, from Judge.me) ---------- */
   const C = window.DRcontent;
+  const dn = type => { try { return new Intl.DisplayNames([I.lang], { type }); } catch { return { of: x => x }; } };
+  const region = dn('region'), langName = dn('language'), dateF = new Intl.DateTimeFormat(I.lang, { day: 'numeric', month: 'short', year: 'numeric' });
   document.querySelectorAll('[data-reviews]').forEach(box => {
     box.innerHTML = C.reviews.map(r => `
       <figure class="rev">
-        <div class="rev__stars" aria-label="5 out of 5">★★★★★</div>
+        <div class="rev__stars" aria-label="5/5">★★★★★</div>
         ${r.t ? `<p class="rev__t">${esc(r.t)}</p>` : ''}
         <blockquote class="rev__b">${esc(r.b)}</blockquote>
-        <figcaption><span class="rev__n">${esc(r.n)}</span><span class="label">${esc(r.c)} · ${esc(r.d)}${r.v ? ' · ' + t('verified') : ''}</span></figcaption>
+        <figcaption><span class="rev__n">${esc(r.n)}</span><span class="label">${esc(region.of(r.c))} · ${esc(dateF.format(new Date(r.d)))}${r.v ? ' · ' + t('verified') : ''}</span>
+        ${r.from ? `<span class="rev__tr">${esc(t('trFrom').replace('{l}', langName.of(r.from)))}</span>` : ''}</figcaption>
       </figure>`).join('');
     const wrap = box.closest('.reviews');
     wrap?.querySelectorAll('[data-rev]').forEach(b => b.addEventListener('click', () => {
@@ -303,6 +317,12 @@
     at(1050 + imgs.length * 140 + 150, () => imgs.at(-1).classList.add('full'));
     at(1050 + imgs.length * 140 + 900, finish);
   } else intro?.remove();
+
+  /* ---------- keep the language on internal links ---------- */
+  if (I.lang !== 'en') {
+    const fix = root => root.querySelectorAll('a[href^="/"]').forEach(a => { if (!a.dataset.l) { const u = new URL(a.getAttribute('href'), location.origin); u.searchParams.set('lang', I.lang); a.setAttribute('href', u.pathname + u.search + u.hash); a.dataset.l = 1; } });
+    fix(document); new MutationObserver(() => fix(document)).observe(document.body, { childList: true, subtree: true });
+  }
 
   /* ---------- newsletter + reveal ---------- */
   document.addEventListener('submit', e => { if (e.target.matches('[data-news]')) track('newsletter_signup'); });
