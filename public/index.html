@@ -3,9 +3,9 @@
 <link rel="icon" href="/assets/media/logo.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/crimson-pro-500-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css">
-<link rel="stylesheet" href="/assets/style.css?v=4">
+<link rel="stylesheet" href="/assets/style.css?v=5">
 <title>Dream &amp; Rave · Gear for the night, hands free</title>
-<meta name="description" content="The D&amp;R Ravebag, fans and tees. Made for the people who stay until the lights come on. Ships from the Netherlands, VAT included.">
+<meta name="description" content="The D&amp;R Ravebag, fans and tees. Made for the people who stay until the lights come on. VAT included, delivered across Europe.">
 <!-- Preview build: keep out of search until launch. Remove this line (and robots.txt Disallow) on the live domain. -->
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://dreamandrave.ganendrabn.workers.dev/">
@@ -13,14 +13,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dream &amp; Rave">
 <meta property="og:title" content="Dream &amp; Rave · Gear for the night, hands free">
-<meta property="og:description" content="The D&amp;R Ravebag, fans and tees. Made for the people who stay until the lights come on. Ships from the Netherlands, VAT included.">
+<meta property="og:description" content="The D&amp;R Ravebag, fans and tees. Made for the people who stay until the lights come on. VAT included, delivered across Europe.">
 <meta property="og:url" content="https://dreamandrave.ganendrabn.workers.dev/">
 <meta property="og:image" content="https://dreamandrave.ganendrabn.workers.dev/assets/media/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Dream &amp; Rave · Gear for the night, hands free">
-<meta name="twitter:description" content="The D&amp;R Ravebag, fans and tees. Made for the people who stay until the lights come on. Ships from the Netherlands, VAT included.">
+<meta name="twitter:description" content="The D&amp;R Ravebag, fans and tees. Made for the people who stay until the lights come on. VAT included, delivered across Europe.">
 <meta name="twitter:image" content="https://dreamandrave.ganendrabn.workers.dev/assets/media/og.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[
 {"@type":"Organization","@id":"https://dreamandrave.ganendrabn.workers.dev/#org","name":"Dream & Rave","alternateName":"D&R","url":"https://dreamandrave.ganendrabn.workers.dev/","logo":"https://dreamandrave.ganendrabn.workers.dev/assets/media/apple-touch-icon.png","email":"info@dreamandrave.com","vatID":"NL865821392B01","address":{"@type":"PostalAddress","addressCountry":"NL"},"sameAs":["https://www.instagram.com/dreamandraveofficial/","https://www.tiktok.com/@dreamandraveofficial"]},
@@ -45,24 +45,38 @@
     <h1 class="hero__type"><span>Hands free.</span><span>Fully in it.</span></h1>
     <div class="hero__copy">
       <span class="label">Drop 001</span>
-      <a class="link-u" href="/shop">Enter</a>
+      <a class="link-u" href="/shop" data-i18n="enter">Enter</a>
     </div>
   </section>
 
   <section class="split" aria-label="Categories">
-    <a href="/shop?c=clothes"><img src="/assets/media/scene-duo.webp" alt="Two people in black on the floor, lit from above" loading="lazy"><span class="split__t">Clothes</span></a>
-    <a href="/shop?c=accessories"><img src="/assets/media/scene-bag.webp" alt="The D&amp;R bag slung over a jacket with red linework" loading="lazy"><span class="split__t">Accessories</span></a>
+    <a href="/shop?c=clothes"><img src="/assets/media/scene-duo.webp" alt="Two people in black on the floor, lit from above" loading="lazy"><span class="split__t" data-i18n="clothes">Clothes</span></a>
+    <a href="/shop?c=accessories"><img src="/assets/media/scene-bag.webp" alt="The D&amp;R bag slung over a jacket with red linework" loading="lazy"><span class="split__t" data-i18n="accessories">Accessories</span></a>
   </section>
 
   <section class="section">
-    <div class="section-head"><h2 class="h-m">New arrival</h2><a class="link-u" href="/shop">See all</a></div>
+    <div class="section-head"><h2 class="h-m" data-i18n="newArrival">New arrival</h2><a class="link-u" href="/shop" data-i18n="seeAll">See all</a></div>
     <div class="grid" data-grid="ravebag,tee-001,tee-002,fan-large"></div>
   </section>
 
   <section class="section statement" id="manifesto">
-    <p class="h-l">We don't sell festival accessories. We make tools for people chasing the night.</p>
-    <a class="link-u" href="/shop">Take it with you</a>
+    <p class="h-l" data-i18n="statement">We don't sell festival accessories. We make tools for people chasing the night.</p>
+    <a class="link-u" href="/shop" data-i18n="takeIt">Take it with you</a>
+  </section>
+
+  <section class="section reviews" aria-labelledby="rev-h">
+    <div class="section-head">
+      <div><h2 class="h-m" id="rev-h" data-i18n="revTitle">What ravers say</h2><p class="rev__meta"><span class="rev__stars" aria-hidden="true">★★★★★</span> <span data-i18n="revMeta">4.7 out of 5 · 52 reviews</span></p></div>
+      <div class="rev__ctl"><a class="link-u" href="https://judge.me/reviews/stores/dreamandrave.com" rel="noopener" data-i18n="revAll">All reviews on Judge.me</a>
+        <button type="button" class="rev__arrow" data-rev="-1" aria-label="Previous">←</button><button type="button" class="rev__arrow" data-rev="1" aria-label="Next">→</button></div>
+    </div>
+    <div class="rev__track" data-reviews tabindex="0" aria-label="Customer reviews"></div>
+  </section>
+
+  <section class="section faq" id="faq" aria-labelledby="faq-h">
+    <div class="faq__head"><h2 class="h-l" id="faq-h" data-i18n="faqTitle">Questions</h2><p data-i18n="faqLead">Ordering, delivery, returns. The short answers.</p><a class="link-u" href="/faq" data-i18n="faqAll">All questions</a></div>
+    <div class="faq__list" data-faq="5"></div>
   </section>
 </main>
-<script src="/assets/products.js?v=4"></script><script src="/assets/app.js?v=4"></script>
+<script src="/assets/i18n.js?v=5"></script><script src="/assets/products.js?v=5"></script><script src="/assets/content.js?v=5"></script><script src="/assets/app.js?v=5"></script>
 </body></html>

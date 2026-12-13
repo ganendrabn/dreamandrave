@@ -1,9 +1,9 @@
 /* Dream & Rave front-end. No framework. Cart lives in localStorage and checks out
    through a Shopify cart permalink (dreamandrave.com/cart/<variant>:<qty>,...). */
 (() => {
-  const D = window.DR;
+  const D = window.DR, I = window.DRi18n, t = I.t;
   const $ = (s, r = document) => r.querySelector(s);
-  const eur = n => n == null ? 'Soon' : '€' + n.toFixed(2).replace('.', ',');
+  const eur = n => I.money(n);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const img = (src, w) => src.startsWith('/') ? src : D.img(src, w);
   window.dataLayer = window.dataLayer || [];
@@ -20,72 +20,102 @@
 
   /* ---------- header / footer / drawer ---------- */
   const page = document.body.dataset.page;
+  const PAY = [['spidealwero', 'iDEAL | Wero'], ['bancontact', 'Bancontact'], ['sofort', 'SOFORT'], ['american_express', 'American Express'], ['apple_pay', 'Apple Pay'], ['bizum', 'Bizum'], ['blik', 'BLIK'], ['google_pay', 'Google Pay'], ['klarna', 'Klarna'], ['maestro', 'Maestro'], ['master', 'Mastercard'], ['mobilepay', 'MobilePay'], ['paypal', 'PayPal'], ['satispay', 'Satispay'], ['shopify_pay', 'Shop Pay'], ['unionpay', 'UnionPay'], ['visa', 'Visa']];
+  const locLabel = `${I.lang.slice(0, 2).toUpperCase()} · ${I.cur} ${I.SYM[I.cur]}`;
   const header = `
-  <a class="skip" href="#main">Skip to content</a>
+  <a class="skip" href="#main">${t('skip')}</a>
   <header class="site-header${page === 'home' ? '' : ' solid'}" id="hdr">
     <a class="logo" href="/" aria-label="Dream &amp; Rave, home"><img src="/assets/media/logo.svg" alt="D&amp;R" width="58" height="36"></a>
     <nav class="nav" aria-label="Main">
-      <a href="/"${page === 'home' ? ' aria-current="page"' : ''}>Home</a>
-      <a href="/shop"${page === 'shop' || page === 'product' ? ' aria-current="page"' : ''}>Gear</a>
-      <a class="hide-sm" href="/#manifesto">About</a>
+      <a href="/"${page === 'home' ? ' aria-current="page"' : ''}>${t('home')}</a>
+      <a href="/shop"${page === 'shop' || page === 'product' ? ' aria-current="page"' : ''}>${t('gear')}</a>
+      <a class="hide-sm" href="/order-delivery"${page === 'orders' ? ' aria-current="page"' : ''}>${t('orders')}</a>
     </nav>
-    <button type="button" class="bag-pill" data-cart-open aria-haspopup="dialog">Bag (<span class="cart-count">0</span>)</button>
+    <div class="hdr-r">
+      <button type="button" class="loc-btn" data-loc-open aria-haspopup="dialog" aria-label="${t('locTitle')}, ${t('locLang')}">${locLabel}</button>
+      <button type="button" class="bag-pill" data-cart-open aria-haspopup="dialog">${t('bag')} (<span class="cart-count">0</span>)</button>
+    </div>
   </header>`;
   const footer = `
   <section class="foot-photo" aria-label="Freedom in Motion">
     <img src="/assets/media/scene-stage.webp" alt="Packed room facing a stage under the lights" loading="lazy">
     <span class="label">52.3676° N · 4.9041° E</span>
-    <p class="h-xl">Same floor.<br>New night.</p>
+    <p class="h-xl">${t('footPhoto')}</p>
   </section>
   <footer class="site-footer">
     <div class="foot-grid">
       <div class="news">
-        <h3>Get the drop</h3>
-        <p>One email when something new lands. Nothing else.</p>
+        <h3>${t('newsH')}</h3>
+        <p>${t('newsP')}</p>
         <form method="post" action="${D.shop}/contact#contact_form" accept-charset="UTF-8" data-news>
           <input type="hidden" name="form_type" value="customer"><input type="hidden" name="utf8" value="✓">
           <input type="hidden" name="contact[tags]" value="newsletter">
-          <label class="sr-only" for="news-email">Email address</label>
-          <input id="news-email" type="email" name="contact[email]" placeholder="Email address" required autocomplete="email">
+          <label class="sr-only" for="news-email">${t('email')}</label>
+          <input id="news-email" type="email" name="contact[email]" placeholder="${t('email')}" required autocomplete="email">
           <button type="submit" aria-label="Sign up">→</button>
         </form>
       </div>
-      <div><h3>Gear</h3><ul>
-        <li><a href="/shop">All</a></li><li><a href="/shop?c=bags">Bags</a></li>
-        <li><a href="/shop?c=accessories">Accessories</a></li><li><a href="/shop?c=clothes">Clothes</a></li></ul></div>
-      <div><h3>Help</h3><ul>
-        <li><a href="${D.shop}/pages/contact">Contact</a></li>
-        <li><a href="${D.shop}/policies/shipping-policy">Shipping</a></li>
-        <li><a href="${D.shop}/policies/refund-policy">Returns</a></li>
-        <li><a href="${D.shop}/pages/avada-faqs">FAQ</a></li></ul></div>
+      <div><h3>${t('gear')}</h3><ul>
+        <li><a href="/shop">${t('all')}</a></li><li><a href="/shop?c=bags">${t('bags')}</a></li>
+        <li><a href="/shop?c=accessories">${t('accessories')}</a></li><li><a href="/shop?c=clothes">${t('clothes')}</a></li></ul></div>
+      <div><h3>${t('help')}</h3><ul>
+        <li><a href="/order-delivery">${t('orders')}</a></li>
+        <li><a href="/faq">${t('faq')}</a></li>
+        <li><a href="${D.shop}/policies/refund-policy">${t('returns')}</a></li>
+        <li><a href="${D.shop}/pages/contact">${t('contact')}</a></li></ul></div>
       <div><h3>D&amp;R</h3><ul>
-        <li><a href="/#manifesto">About</a></li>
+        <li><a href="/#manifesto">${t('about')}</a></li>
         <li><a href="https://www.instagram.com/dreamandraveofficial/" rel="noopener">Instagram</a></li>
         <li><a href="https://www.tiktok.com/@dreamandraveofficial" rel="noopener">TikTok</a></li></ul></div>
     </div>
+    <div class="foot-trust">
+      <div class="tax"><h3>${t('taxH')}</h3><p>${t('taxP')}</p></div>
+      <div class="pay"><h3 class="sr-only">${t('payH')}</h3><ul class="pay__list" aria-label="${t('payH')}">${PAY.map(([k, n]) => `<li><img src="/assets/pay/${k}.svg" alt="${n}" width="38" height="24" decoding="async"></li>`).join('')}</ul></div>
+    </div>
     <div class="foot-bottom">
       <nav aria-label="Legal">
-        <a href="${D.shop}/policies/terms-of-service">Terms</a><a href="${D.shop}/policies/privacy-policy">Privacy</a>
-        <a href="${D.shop}/policies/refund-policy">Refunds</a><a href="${D.shop}/policies/legal-notice">Legal notice</a>
+        <a href="${D.shop}/policies/terms-of-service">${t('terms')}</a><a href="${D.shop}/policies/privacy-policy">${t('privacy')}</a>
+        <a href="${D.shop}/policies/refund-policy">${t('refunds')}</a><a href="${D.shop}/policies/shipping-policy">${t('shipping')}</a><a href="${D.shop}/policies/legal-notice">${t('legal')}</a>
       </nav>
-      <span class="label">© ${new Date().getFullYear()} Dream &amp; Rave · Netherlands</span>
+      <button type="button" class="loc-btn loc-btn--foot" data-loc-open>${I.country[1]} (${I.cur} ${I.SYM[I.cur]}) · ${I.LANGS.find(l => l[0] === I.lang)[1]}</button>
     </div>
-    <p class="legal-id">Prices include VAT. KvK 91932130 · VAT NL865821392B01 · info@dreamandrave.com</p>
+    <p class="legal-id">© ${new Date().getFullYear()} Dream &amp; Rave · ${t('vatLine')} KvK 91932130 · VAT NL865821392B01 · info@dreamandrave.com</p>
   </footer>
-  <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Your bag" hidden>
+  <div class="loc" id="loc" role="dialog" aria-modal="true" aria-labelledby="loc-h" hidden>
+    <div class="loc__bg" data-loc-close></div>
+    <form class="loc__panel" id="loc-form">
+      <div class="loc__head"><h2 id="loc-h" class="h-m">${t('locTitle')}</h2><button type="button" data-loc-close aria-label="${t('close')}">✕</button></div>
+      <label class="label" for="loc-c">${t('locTitle')}</label>
+      <select id="loc-c">${I.COUNTRIES.map(([k, n, c]) => `<option value="${k}" ${k === I.country[0] ? 'selected' : ''}>${n} · ${c} ${I.SYM[c]}</option>`).join('')}</select>
+      <label class="label" for="loc-l">${t('locLang')}</label>
+      <select id="loc-l">${I.LANGS.map(([k, n]) => `<option value="${k}" ${k === I.lang ? 'selected' : ''}>${n}</option>`).join('')}</select>
+      <button class="btn" type="submit">${t('locSave')}</button>
+      <p class="loc__note">${t('locNote')}</p>
+    </form>
+  </div>
+  <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="${t('yourBag')}" hidden>
     <div class="drawer__bg" data-cart-close></div>
     <div class="drawer__panel">
-      <div class="drawer__head"><span class="label" style="color:var(--white)">Your bag</span><button data-cart-close aria-label="Close">✕</button></div>
+      <div class="drawer__head"><span class="label" style="color:var(--white)">${t('yourBag')}</span><button data-cart-close aria-label="${t('close')}">✕</button></div>
       <div class="drawer__items" id="cart-items"></div>
       <div class="drawer__foot">
-        <div class="row"><span class="label">Subtotal · VAT incl.</span><span id="cart-total" class="pdp__price">€0,00</span></div>
-        <a class="btn" id="checkout" href="#">Checkout</a>
-        <span class="label" style="font-size:12px">Shipping calculated at checkout</span>
+        <div class="row"><span class="label">${t('subtotal')}</span><span id="cart-total" class="pdp__price">${eur(0)}</span></div>
+        <a class="btn" id="checkout" href="#">${t('checkout')}</a>
+        <span class="label" style="font-size:12px">${t('shipCalc')}</span>
       </div>
     </div>
   </div>`;
   document.body.insertAdjacentHTML('afterbegin', header);
   document.body.insertAdjacentHTML('beforeend', footer);
+  I.apply();
+
+  /* ---------- locale panel ---------- */
+  const loc = $('#loc');
+  const openLoc = () => { loc.hidden = false; requestAnimationFrame(() => loc.classList.add('open')); $('#loc-c').focus(); };
+  const closeLoc = () => { loc.classList.remove('open'); setTimeout(() => loc.hidden = true, 300); };
+  document.addEventListener('click', e => { if (e.target.closest('[data-loc-open]')) openLoc(); if (e.target.closest('[data-loc-close]')) closeLoc(); });
+  $('#loc-form').addEventListener('submit', e => { e.preventDefault(); I.set($('#loc-c').value, $('#loc-l').value); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !loc.hidden) closeLoc(); });
 
   const hdr = $('#hdr');
   if (page === 'home') {
@@ -109,7 +139,7 @@
         <div><div class="line__name">${esc(f.p.name)}</div><div class="label">${f.v.title === 'Default' ? '' : esc(f.v.title)}</div>
         <div class="qty"><button data-q="${l.id}" data-d="-1" aria-label="One less">−</button><span>${l.q}</span><button data-q="${l.id}" data-d="1" aria-label="One more">+</button></div></div>
         <span>${eur(f.v.price * l.q)}</span></div>`;
-    }).join('') : '<p class="label" style="padding:24px 0">Empty. For now.</p>';
+    }).join('') : `<p class="label" style="padding:24px 0">${t('empty')}</p>`;
     $('#cart-total').textContent = eur(total);
     const co = $('#checkout');
     co.href = c.length ? `${D.shop}/cart/${c.map(l => l.id + ':' + l.q).join(',')}` : '#';
@@ -133,11 +163,11 @@
   const card = p => `
     <a class="card rv" href="/product?p=${p.handle}">
       <div class="card__img">
-        ${p.isNew ? '<span class="card__tag">New</span>' : ''}
+        ${p.isNew ? `<span class="card__tag">${t('newTag')}</span>` : ''}
         <img src="${img(p.images[0], 700)}" alt="${esc(p.name)}" loading="lazy">
         ${p.images[1] ? `<img src="${img(p.images[1], 700)}" alt="" loading="lazy" aria-hidden="true">` : ''}
       </div>
-      <div class="card__meta"><span class="card__name">${esc(p.name)}</span><span class="card__price">${p.price == null ? 'Soon' : eur(p.price)}</span></div>
+      <div class="card__meta"><span class="card__name">${esc(p.name)}</span><span class="card__price">${eur(p.price)}</span></div>
     </a>`;
   document.querySelectorAll('[data-grid]').forEach(g => {
     const want = g.dataset.grid.split(',');
@@ -147,13 +177,13 @@
   /* ---------- shop page ---------- */
   if (page === 'shop') {
     const c = new URLSearchParams(location.search).get('c') || 'all';
-    const titles = { all: 'All gear', bags: 'Bags', accessories: 'Accessories', clothes: 'Clothes' };
-    $('#shop-title').textContent = titles[c] || 'All gear';
-    const descs = { bags: 'The D&R Ravebag. Phone, water, keys on you, hands free all night. VAT included, ships from the Netherlands.', accessories: 'Fans, ribbons, carabiners and bottlecaps for the Ravebag and the floor. VAT included, ships from the Netherlands.', clothes: 'D&R tees. Black, heavy, oversized, made for the floor.' };
-    if (c !== 'all') setMeta((titles[c] || 'All gear') + ' · Dream & Rave', descs[c], '/shop?c=' + c);
+    const titles = { all: t('allGear'), bags: t('bags'), accessories: t('accessories'), clothes: t('clothes') };
+    $('#shop-title').textContent = titles[c] || t('allGear');
+    const descs = { bags: 'The D&R Ravebag. Phone, water, keys on you, hands free all night. VAT included, delivered across Europe.', accessories: 'Fans, ribbons, carabiners and bottlecaps for the Ravebag and the floor. VAT included, delivered across Europe.', clothes: 'D&R tees. Black, heavy, oversized, made for the floor.' };
+    if (c !== 'all') setMeta((titles[c] || t('allGear')) + ' · Dream & Rave', descs[c], '/shop?c=' + c);
     document.querySelectorAll('.tabs a').forEach(a => { if ((a.dataset.c) === c) a.setAttribute('aria-current', 'page'); });
     const list = D.products.filter(p => c === 'all' || p.cat === c);
-    $('#shop-count').textContent = String(list.length).padStart(2, '0') + ' ITEMS';
+    $('#shop-count').textContent = String(list.length).padStart(2, '0') + ' ' + t('items');
     $('#shop-grid').innerHTML = list.map(card).join('');
     const banner = { bags: '/assets/media/scene-bag.webp', clothes: '/assets/media/scene-duo.webp', accessories: '/assets/media/scene-red.webp' }[c] || '/assets/media/scene-booth.webp';
     $('#shop-banner').src = banner;
@@ -171,7 +201,7 @@
       { '@type': 'ListItem', position: 3, name: p.name, item: location.origin + '/product?p=' + p.handle } ] });
     track('view_item', { handle: p.handle });
     const live = p.variants.length > 0;
-    const opts = p.variants.map((v, i) => `<option value="${v.id}" ${v.soldOut ? 'disabled' : ''} ${i === p.variants.findIndex(x => !x.soldOut) ? 'selected' : ''}>${esc(v.title)}${v.soldOut ? ' · gone' : ''}</option>`).join('');
+    const opts = p.variants.map((v, i) => `<option value="${v.id}" ${v.soldOut ? 'disabled' : ''} ${i === p.variants.findIndex(x => !x.soldOut) ? 'selected' : ''}>${esc(v.title)}${v.soldOut ? ' · ' + t('gone') : ''}</option>`).join('');
     $('#pdp').innerHTML = `
       <div class="pdp__gallery">${p.images.map((s, i) => `<img src="${img(s, 1400)}" alt="${esc(p.name)}, photo ${i + 1}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}>`).join('')}</div>
       <div class="pdp__info">
@@ -180,14 +210,15 @@
         <p class="pdp__line">${esc(p.line)}</p>
         <p class="pdp__story">${esc(p.story)}</p>
         <dl class="specs">${p.specs.map(([k, v]) => `<dt>${esc(k)} /</dt><dd>${esc(v)}</dd>`).join('')}</dl>
-        <details class="acc"><summary>Details</summary><div class="acc__body">${esc(p.story)} ${p.handle === 'ravebag' ? 'Every bag ships with a fan and a bottlecap.' : ''}</div></details>
-        ${p.care && !p.care.includes('TBD') ? `<details class="acc"><summary>Care</summary><div class="acc__body">${esc(p.care)}</div></details>` : ''}
-        <details class="acc"><summary>Shipping &amp; returns</summary><div class="acc__body">Ships from the Netherlands. Delivery in 5–8 business days. All taxes included in the price, no import fees inside the EU. Full terms: <a href="${D.shop}/policies/shipping-policy">shipping</a> · <a href="${D.shop}/policies/refund-policy">returns</a>.</div></details>
-        ${p.cat === 'clothes' ? `<details class="acc"><summary>Size guide</summary><div class="acc__body">Size chart lands with the drop.</div></details>` : ''}
+        <details class="acc"><summary>${t('details')}</summary><div class="acc__body">${esc(p.story)} ${p.handle === 'ravebag' ? t('fanCap') : ''}</div></details>
+        ${p.care && !p.care.includes('TBD') ? `<details class="acc"><summary>${t('care')}</summary><div class="acc__body">${esc(p.care)}</div></details>` : ''}
+        <details class="acc"><summary>${t('shipRet')}</summary><div class="acc__body">${t('shipBody')} <a href="/order-delivery">${t('orders')}</a> · <a href="${D.shop}/policies/refund-policy">${t('returns')}</a></div></details>
+        ${p.cat === 'clothes' ? `<details class="acc"><summary>${t('sizeGuide')}</summary><div class="acc__body">${t('sizeSoon')}</div></details>` : ''}
         <div class="buy ${p.optionName && live ? '' : 'buy--single'}">
           ${p.optionName && live ? `<label class="sr-only" for="variant">${esc(p.optionName)}</label><select id="variant">${opts}</select>` : ''}
-          <button class="btn" id="add" ${live ? '' : 'disabled'}>${live ? (p.cat === 'clothes' ? 'Size / Add' : 'Take it with you') : 'Dropping soon'}</button>
+          <button class="btn" id="add" ${live ? '' : 'disabled'}>${live ? (p.cat === 'clothes' ? t('sizeAdd') : t('takeIt')) : t('dropping')}</button>
         </div>
+        <p class="tax-note"><strong>${t('taxH')}:</strong> ${t('taxP')}</p>
       </div>`;
     const sel = $('#variant');
     const cur = () => sel ? +sel.value : p.variants[0]?.id;
@@ -201,6 +232,59 @@
       const s = document.createElement('script'); s.type = 'application/ld+json'; s.textContent = JSON.stringify(ld); document.head.appendChild(s);
     }
     $('#more').innerHTML = D.products.filter(x => x.handle !== p.handle && x.price != null).slice(0, 4).map(card).join('');
+  }
+
+
+  /* ---------- reviews (real, from Judge.me) ---------- */
+  const C = window.DRcontent;
+  document.querySelectorAll('[data-reviews]').forEach(box => {
+    box.innerHTML = C.reviews.map(r => `
+      <figure class="rev">
+        <div class="rev__stars" aria-label="5 out of 5">★★★★★</div>
+        ${r.t ? `<p class="rev__t">${esc(r.t)}</p>` : ''}
+        <blockquote class="rev__b">${esc(r.b)}</blockquote>
+        <figcaption><span class="rev__n">${esc(r.n)}</span><span class="label">${esc(r.c)} · ${esc(r.d)}${r.v ? ' · ' + t('verified') : ''}</span></figcaption>
+      </figure>`).join('');
+    const wrap = box.closest('.reviews');
+    wrap?.querySelectorAll('[data-rev]').forEach(b => b.addEventListener('click', () => {
+      const w = box.querySelector('.rev')?.getBoundingClientRect().width || 320;
+      box.scrollBy({ left: (+b.dataset.rev) * (w + 12), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }));
+  });
+
+  /* ---------- FAQ (from the store's own policies) ---------- */
+  document.querySelectorAll('[data-faq]').forEach(box => {
+    const n = +box.dataset.faq || C.faq.length;
+    box.innerHTML = C.faq.slice(0, n).map(([q, a]) => `<details class="acc faq__q"><summary>${esc(q)}</summary><div class="acc__body">${esc(a)}</div></details>`).join('');
+  });
+  if (page === 'faq') ld({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: C.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) });
+
+  /* ---------- order & delivery story ---------- */
+  const story = $('.story');
+  if (story) {
+    const steps = [...story.querySelectorAll('.step')];
+    const frames = [...story.querySelectorAll('.story__frame')];
+    const num = $('.story__num i', story), bar = $('.story__bar i', story);
+    let active = -1;
+    const setActive = i => {
+      if (i === active) return; active = i;
+      steps.forEach((s, k) => s.classList.toggle('is-on', k === i));
+      frames.forEach((f, k) => { f.classList.toggle('is-on', k === i); f.classList.toggle('is-past', k < i); });
+      if (num) { num.classList.remove('flip'); void num.offsetWidth; num.textContent = String(i + 1).padStart(2, '0'); num.classList.add('flip'); }
+    };
+    let ticking = false;
+    const onScroll = () => {
+      ticking = false;
+      const mid = innerHeight * 0.55;
+      let i = 0; steps.forEach((s, k) => { if (s.getBoundingClientRect().top < mid) i = k; });
+      setActive(i);
+      const r = story.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, (mid - r.top) / r.height));
+      if (bar) bar.style.transform = `scaleY(${p})`;
+      document.documentElement.style.setProperty('--story-p', p.toFixed(3));
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+    addEventListener('resize', onScroll); onScroll();
   }
 
   /* ---------- intro (home) ---------- */
