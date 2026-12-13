@@ -125,7 +125,7 @@
   const card = p => `
     <a class="card rv" href="/product?p=${p.handle}">
       <div class="card__img">
-        <span class="card__tag">${esc(p.label)}</span>
+        <span class="card__tag${p.label.startsWith('DROP') ? ' signal' : ''}">${esc(p.label)}</span>
         <img src="${img(p.images[0], 700)}" alt="${esc(p.name)}" loading="lazy">
         ${p.images[1] ? `<img src="${img(p.images[1], 700)}" alt="" loading="lazy" aria-hidden="true">` : ''}
       </div>
