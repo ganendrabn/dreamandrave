@@ -56,7 +56,7 @@ window.DR = {
       care: '[TBD: material and care]',
       optionName: 'Colour',
       variants: [ { id: 54093535576387, title: 'Red', price: 4.95 }, { id: 54093535609155, title: 'Black', price: 4.95 } ],
-      images: [L('p-fan'), L('fan-motion')].concat(['WhatsApp_Image_2025-12-29_at_13.57.40.jpg','waaier_4f0e44b0-c10f-4117-b5e2-f8d5234a9d8b.jpg'].map(f => CDN + f))
+      images: [L('p-fan'), L('fan-hands')].concat(['WhatsApp_Image_2025-12-29_at_13.57.40.jpg','waaier_4f0e44b0-c10f-4117-b5e2-f8d5234a9d8b.jpg'].map(f => CDN + f))
     },
     {
       handle: 'fan-large', shopifyHandle: 'd-r™-fans-copy', cat: 'accessories', label: 'SECTOR 02', name: 'D&R™ Fan Large', price: 7.95,
