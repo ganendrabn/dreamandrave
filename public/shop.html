@@ -3,7 +3,7 @@
 <link rel="icon" href="/assets/media/logo.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/crimson-pro-500-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts.css">
-<link rel="stylesheet" href="/assets/style.css?v=5">
+<link rel="stylesheet" href="/assets/style.css?v=6">
 <title>Gear · Ravebag, fans, tees · Dream &amp; Rave</title>
 <meta name="description" content="All D&amp;R gear: the Ravebag, fans, ribbons, carabiners, bottlecaps and tees. Prices include VAT. Ships from the Netherlands in 5–8 business days.">
 <!-- Preview build: keep out of search until launch. Remove this line (and robots.txt Disallow) on the live domain. -->
@@ -26,10 +26,16 @@
 <body data-page="shop">
 <main id="main" class="page-top" style="padding-left:var(--pad);padding-right:var(--pad)">
   <div class="shop-banner"><img id="shop-banner" src="/assets/media/scene-booth.webp" alt=""><h1 class="h-xl" id="shop-title">All gear</h1><span class="label" id="shop-count"></span></div>
-  <nav class="tabs" aria-label="Categories">
+  <div class="shop-bar"><nav class="tabs" aria-label="Categories">
     <a href="/shop" data-c="all" data-i18n="all">All</a><a href="/shop?c=bags" data-c="bags" data-i18n="bags">Bags</a><a href="/shop?c=accessories" data-c="accessories" data-i18n="accessories">Accessories</a><a href="/shop?c=clothes" data-c="clothes" data-i18n="clothes">Clothes</a>
   </nav>
+  <form class="shop-search" id="shop-search" role="search">
+    <label class="sr-only" for="shop-q">Search</label>
+    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+    <input id="shop-q" type="search" autocomplete="off" placeholder="Search gear">
+  </form></div>
+  <p class="shop-none" id="shop-none" data-i18n="noResults" hidden>Nothing matches that. Try another word.</p>
   <div class="grid" id="shop-grid" style="padding-bottom:96px"></div>
 </main>
-<script src="/assets/i18n.js?v=5"></script><script src="/assets/products.js?v=5"></script><script src="/assets/content.js?v=5"></script><script src="/assets/app.js?v=5"></script>
+<script src="/assets/i18n.js?v=6"></script><script src="/assets/products.js?v=6"></script><script src="/assets/content.js?v=6"></script><script src="/assets/app.js?v=6"></script>
 </body></html>

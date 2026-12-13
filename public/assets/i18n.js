@@ -18,6 +18,7 @@
 
   const T = {
     en: {
+      currency: 'Currency', searchPh: 'Search gear', noResults: 'Nothing matches that. Try another word.', results: 'results',
       newTag: 'New',
       skip: 'Skip to content', home: 'Home', gear: 'Gear', about: 'About', orders: 'Order & delivery', bag: 'Bag',
       enter: 'Enter', clothes: 'Clothes', accessories: 'Accessories', bags: 'Bags', all: 'All', allGear: 'All gear',
@@ -46,6 +47,7 @@
       odEndH: 'Ready when you are.', odEndCta: 'See the gear', odFull: 'Full terms',
     },
     de: {
+      currency: 'Währung', searchPh: 'Gear durchsuchen', noResults: 'Nichts gefunden. Versuch ein anderes Wort.', results: 'Treffer',
       newTag: 'Neu',
       skip: 'Zum Inhalt', home: 'Start', gear: 'Gear', about: 'Über uns', orders: 'Bestellung & Lieferung', bag: 'Tasche',
       enter: 'Rein', clothes: 'Kleidung', accessories: 'Zubehör', bags: 'Taschen', all: 'Alle', allGear: 'Alles',
@@ -74,6 +76,7 @@
       odEndH: 'Bereit, wenn du es bist.', odEndCta: 'Zum Gear', odFull: 'Alle Bedingungen',
     },
     fr: {
+      currency: 'Devise', searchPh: 'Chercher du gear', noResults: 'Rien ne correspond. Essaie un autre mot.', results: 'résultats',
       newTag: 'Nouveau',
       skip: 'Aller au contenu', home: 'Accueil', gear: 'Gear', about: 'À propos', orders: 'Commande & livraison', bag: 'Panier',
       enter: 'Entrer', clothes: 'Vêtements', accessories: 'Accessoires', bags: 'Sacs', all: 'Tout', allGear: 'Tout le gear',
@@ -102,6 +105,7 @@
       odEndH: 'Prêt quand tu l’es.', odEndCta: 'Voir le gear', odFull: 'Conditions complètes',
     },
     es: {
+      currency: 'Moneda', searchPh: 'Buscar gear', noResults: 'Nada coincide. Prueba otra palabra.', results: 'resultados',
       newTag: 'Nuevo',
       skip: 'Ir al contenido', home: 'Inicio', gear: 'Gear', about: 'Nosotros', orders: 'Pedidos y entregas', bag: 'Bolsa',
       enter: 'Entrar', clothes: 'Ropa', accessories: 'Accesorios', bags: 'Bolsos', all: 'Todo', allGear: 'Todo el gear',
@@ -130,6 +134,7 @@
       odEndH: 'Listo cuando tú lo estés.', odEndCta: 'Ver el gear', odFull: 'Condiciones completas',
     },
     'pt-BR': {
+      currency: 'Moeda', searchPh: 'Buscar gear', noResults: 'Nada encontrado. Tente outra palavra.', results: 'resultados',
       newTag: 'Novo',
       skip: 'Pular para o conteúdo', home: 'Início', gear: 'Gear', about: 'Sobre', orders: 'Pedidos e entrega', bag: 'Sacola',
       enter: 'Entrar', clothes: 'Roupas', accessories: 'Acessórios', bags: 'Bolsas', all: 'Tudo', allGear: 'Todo o gear',
@@ -163,17 +168,18 @@
   const navLang = (navigator.language || 'en').toLowerCase();
   const guess = navLang.startsWith('pt') ? 'pt-BR' : (LANGS.find(([k]) => navLang.startsWith(k)) || ['en'])[0];
   const lang = T[saved.l] ? saved.l : guess;
-  const country = COUNTRIES.find(c => c[0] === saved.c) || COUNTRIES.find(c => c[0] === 'NL');
-  const cur = country[2];
+  const CURS = ['EUR', 'USD', 'GBP', 'AUD', 'CZK', 'DKK', 'HUF', 'PLN', 'RON', 'SEK'];
+  const cur = CURS.includes(saved.cur) ? saved.cur : 'EUR';
   const rate = USD.EUR / USD[cur];
-  const fmt = new Intl.NumberFormat(lang + '-' + country[0], { style: 'currency', currency: cur, minimumFractionDigits: ['HUF', 'CZK'].includes(cur) ? 0 : 2, maximumFractionDigits: ['HUF', 'CZK'].includes(cur) ? 0 : 2 });
+  const whole = ['HUF', 'CZK'].includes(cur) ? 0 : 2;
+  const fmt = new Intl.NumberFormat(lang === 'en' ? 'en-IE' : lang, { style: 'currency', currency: cur, minimumFractionDigits: whole, maximumFractionDigits: whole });
   const t = k => (T[lang] && T[lang][k]) ?? T.en[k] ?? k;
   document.documentElement.lang = lang;
 
   window.DRi18n = {
-    lang, country, cur, LANGS, COUNTRIES, SYM, t,
+    lang, cur, CURS, LANGS, COUNTRIES, SYM, t,
     money: eurValue => eurValue == null ? t('soon') : fmt.format(eurValue * rate),
-    set(c, l) { localStorage.setItem('dr-loc', JSON.stringify({ c, l })); location.reload(); },
+    set(o) { localStorage.setItem('dr-loc', JSON.stringify({ cur, l: lang, ...o })); location.reload(); },
     apply(root = document) {
       root.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
       root.querySelectorAll('[data-i18n-html]').forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });

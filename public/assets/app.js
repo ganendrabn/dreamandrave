@@ -21,7 +21,8 @@
   /* ---------- header / footer / drawer ---------- */
   const page = document.body.dataset.page;
   const PAY = [['spidealwero', 'iDEAL | Wero'], ['bancontact', 'Bancontact'], ['sofort', 'SOFORT'], ['american_express', 'American Express'], ['apple_pay', 'Apple Pay'], ['bizum', 'Bizum'], ['blik', 'BLIK'], ['google_pay', 'Google Pay'], ['klarna', 'Klarna'], ['maestro', 'Maestro'], ['master', 'Mastercard'], ['mobilepay', 'MobilePay'], ['paypal', 'PayPal'], ['satispay', 'Satispay'], ['shopify_pay', 'Shop Pay'], ['unionpay', 'UnionPay'], ['visa', 'Visa']];
-  const locLabel = `${I.lang.slice(0, 2).toUpperCase()} · ${I.cur} ${I.SYM[I.cur]}`;
+  const langSel = id => `<label class="sr-only" for="${id}">${t('locLang')}</label><select class="pill-sel" id="${id}" data-set="l">${I.LANGS.map(([k, n]) => `<option value="${k}" ${k === I.lang ? 'selected' : ''}>${n}</option>`).join('')}</select>`;
+  const curSel = id => `<label class="sr-only" for="${id}">${t('currency')}</label><select class="pill-sel" id="${id}" data-set="cur">${I.CURS.map(c => `<option value="${c}" ${c === I.cur ? 'selected' : ''}>${c} ${I.SYM[c]}</option>`).join('')}</select>`;
   const header = `
   <a class="skip" href="#main">${t('skip')}</a>
   <header class="site-header${page === 'home' ? '' : ' solid'}" id="hdr">
@@ -32,7 +33,7 @@
       <a class="hide-sm" href="/order-delivery"${page === 'orders' ? ' aria-current="page"' : ''}>${t('orders')}</a>
     </nav>
     <div class="hdr-r">
-      <button type="button" class="loc-btn" data-loc-open aria-haspopup="dialog" aria-label="${t('locTitle')}, ${t('locLang')}">${locLabel}</button>
+      <div class="loc-sel">${langSel('hdr-l')}${curSel('hdr-c')}</div>
       <button type="button" class="bag-pill" data-cart-open aria-haspopup="dialog">${t('bag')} (<span class="cart-count">0</span>)</button>
     </div>
   </header>`;
@@ -77,22 +78,10 @@
         <a href="${D.shop}/policies/terms-of-service">${t('terms')}</a><a href="${D.shop}/policies/privacy-policy">${t('privacy')}</a>
         <a href="${D.shop}/policies/refund-policy">${t('refunds')}</a><a href="${D.shop}/policies/shipping-policy">${t('shipping')}</a><a href="${D.shop}/policies/legal-notice">${t('legal')}</a>
       </nav>
-      <button type="button" class="loc-btn loc-btn--foot" data-loc-open>${I.country[1]} (${I.cur} ${I.SYM[I.cur]}) · ${I.LANGS.find(l => l[0] === I.lang)[1]}</button>
+      <div class="loc-sel loc-sel--foot">${langSel('ft-l')}${curSel('ft-c')}</div>
     </div>
     <p class="legal-id">© ${new Date().getFullYear()} Dream &amp; Rave · ${t('vatLine')} KvK 91932130 · VAT NL865821392B01 · info@dreamandrave.com</p>
   </footer>
-  <div class="loc" id="loc" role="dialog" aria-modal="true" aria-labelledby="loc-h" hidden>
-    <div class="loc__bg" data-loc-close></div>
-    <form class="loc__panel" id="loc-form">
-      <div class="loc__head"><h2 id="loc-h" class="h-m">${t('locTitle')}</h2><button type="button" data-loc-close aria-label="${t('close')}">✕</button></div>
-      <label class="label" for="loc-c">${t('locTitle')}</label>
-      <select id="loc-c">${I.COUNTRIES.map(([k, n, c]) => `<option value="${k}" ${k === I.country[0] ? 'selected' : ''}>${n} · ${c} ${I.SYM[c]}</option>`).join('')}</select>
-      <label class="label" for="loc-l">${t('locLang')}</label>
-      <select id="loc-l">${I.LANGS.map(([k, n]) => `<option value="${k}" ${k === I.lang ? 'selected' : ''}>${n}</option>`).join('')}</select>
-      <button class="btn" type="submit">${t('locSave')}</button>
-      <p class="loc__note">${t('locNote')}</p>
-    </form>
-  </div>
   <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="${t('yourBag')}" hidden>
     <div class="drawer__bg" data-cart-close></div>
     <div class="drawer__panel">
@@ -109,13 +98,8 @@
   document.body.insertAdjacentHTML('beforeend', footer);
   I.apply();
 
-  /* ---------- locale panel ---------- */
-  const loc = $('#loc');
-  const openLoc = () => { loc.hidden = false; requestAnimationFrame(() => loc.classList.add('open')); $('#loc-c').focus(); };
-  const closeLoc = () => { loc.classList.remove('open'); setTimeout(() => loc.hidden = true, 300); };
-  document.addEventListener('click', e => { if (e.target.closest('[data-loc-open]')) openLoc(); if (e.target.closest('[data-loc-close]')) closeLoc(); });
-  $('#loc-form').addEventListener('submit', e => { e.preventDefault(); I.set($('#loc-c').value, $('#loc-l').value); });
-  addEventListener('keydown', e => { if (e.key === 'Escape' && !loc.hidden) closeLoc(); });
+  /* ---------- language + currency: two inline selects ---------- */
+  document.querySelectorAll('[data-set]').forEach(s => s.addEventListener('change', () => I.set({ [s.dataset.set]: s.value })));
 
   const hdr = $('#hdr');
   if (page === 'home') {
@@ -183,8 +167,22 @@
     if (c !== 'all') setMeta((titles[c] || t('allGear')) + ' · Dream & Rave', descs[c], '/shop?c=' + c);
     document.querySelectorAll('.tabs a').forEach(a => { if ((a.dataset.c) === c) a.setAttribute('aria-current', 'page'); });
     const list = D.products.filter(p => c === 'all' || p.cat === c);
-    $('#shop-count').textContent = String(list.length).padStart(2, '0') + ' ' + t('items');
-    $('#shop-grid').innerHTML = list.map(card).join('');
+    const grid = $('#shop-grid'), q = $('#shop-q'), none = $('#shop-none');
+    const norm = x => String(x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const hay = p => norm([p.name, p.cat, p.label, p.line, p.story, (p.specs || []).flat().join(' '), p.variants.map(v => v.title).join(' ')].join(' '));
+    const show = () => {
+      const words = norm(q.value).split(/\s+/).filter(Boolean);
+      const hits = words.length ? list.filter(p => words.every(w => hay(p).includes(w))) : list;
+      grid.innerHTML = hits.map(card).join('');
+      grid.querySelectorAll('.rv').forEach(el => el.classList.add('in'));
+      none.hidden = hits.length > 0;
+      $('#shop-count').textContent = String(hits.length).padStart(2, '0') + ' ' + (words.length ? t('results') : t('items'));
+    };
+    q.placeholder = t('searchPh');
+    const q0 = new URLSearchParams(location.search).get('q'); if (q0) q.value = q0;
+    q.addEventListener('input', () => { show(); const u = new URL(location); q.value ? u.searchParams.set('q', q.value) : u.searchParams.delete('q'); history.replaceState(null, '', u); });
+    $('#shop-search').addEventListener('submit', e => { e.preventDefault(); q.blur(); });
+    show();
     const banner = { bags: '/assets/media/scene-bag.webp', clothes: '/assets/media/scene-duo.webp', accessories: '/assets/media/scene-red.webp' }[c] || '/assets/media/scene-booth.webp';
     $('#shop-banner').src = banner;
   }
@@ -263,13 +261,13 @@
   const story = $('.story');
   if (story) {
     const steps = [...story.querySelectorAll('.step')];
-    const frames = [...story.querySelectorAll('.story__frame')];
-    const num = $('.story__num i', story), bar = $('.story__bar i', story);
+    const nodes = [...story.querySelectorAll('.rail__node')];
+    const num = $('.story__num i', story), bars = [...story.querySelectorAll('.rail__line i, .story__mline i')];
     let active = -1;
     const setActive = i => {
       if (i === active) return; active = i;
       steps.forEach((s, k) => s.classList.toggle('is-on', k === i));
-      frames.forEach((f, k) => { f.classList.toggle('is-on', k === i); f.classList.toggle('is-past', k < i); });
+      nodes.forEach((n, k) => { n.classList.toggle('is-on', k === i); n.classList.toggle('is-past', k < i); });
       if (num) { num.classList.remove('flip'); void num.offsetWidth; num.textContent = String(i + 1).padStart(2, '0'); num.classList.add('flip'); }
     };
     let ticking = false;
@@ -280,7 +278,7 @@
       setActive(i);
       const r = story.getBoundingClientRect();
       const p = Math.min(1, Math.max(0, (mid - r.top) / r.height));
-      if (bar) bar.style.transform = `scaleY(${p})`;
+      bars.forEach(b => b.style.transform = `scaleY(${p})`);
       document.documentElement.style.setProperty('--story-p', p.toFixed(3));
     };
     addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
