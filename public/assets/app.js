@@ -14,17 +14,17 @@
   const header = `
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header${page === 'home' ? '' : ' solid'}" id="hdr">
-    <div class="header-left"><span class="label">52.3676° N · 4.9041° E</span></div>
-    <a class="logo" href="/" aria-label="Dream &amp; Rave, home"><img src="/assets/media/logo.svg" alt="D&amp;R" width="64" height="40"></a>
+    <a class="logo" href="/" aria-label="Dream &amp; Rave, home"><img src="/assets/media/logo.svg" alt="D&amp;R" width="58" height="36"></a>
     <nav class="nav" aria-label="Main">
-      <a href="/shop">Gear</a>
+      <a href="/"${page === 'home' ? ' aria-current="page"' : ''}>Home</a>
+      <a href="/shop"${page === 'shop' || page === 'product' ? ' aria-current="page"' : ''}>Gear</a>
       <a class="hide-sm" href="/#scene">Scene</a>
       <a class="hide-sm" href="/#manifesto">About</a>
-      <button type="button" data-cart-open aria-haspopup="dialog">Bag (<span class="cart-count">0</span>)</button>
     </nav>
+    <button type="button" class="bag-pill" data-cart-open aria-haspopup="dialog">Bag (<span class="cart-count">0</span>)</button>
   </header>`;
   const footer = `
-  <section class="foot-photo" aria-label="Freedom in Motion">
+  <section class="foot-photo duo" aria-label="Freedom in Motion">
     <img src="/assets/media/bag-back.webp" alt="Back of a black jacket with red linework, the D&amp;R bag slung across it" loading="lazy">
     <span class="label">SECTOR 00 · AFTER HOURS</span>
     <p class="h-xl">Same floor.<br>New night.</p>
