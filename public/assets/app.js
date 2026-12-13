@@ -22,7 +22,7 @@
   const page = document.body.dataset.page;
   const PAY = [['spidealwero', 'iDEAL | Wero'], ['bancontact', 'Bancontact'], ['sofort', 'SOFORT'], ['american_express', 'American Express'], ['apple_pay', 'Apple Pay'], ['bizum', 'Bizum'], ['blik', 'BLIK'], ['google_pay', 'Google Pay'], ['klarna', 'Klarna'], ['maestro', 'Maestro'], ['master', 'Mastercard'], ['mobilepay', 'MobilePay'], ['paypal', 'PayPal'], ['satispay', 'Satispay'], ['shopify_pay', 'Shop Pay'], ['unionpay', 'UnionPay'], ['visa', 'Visa']];
   const langSel = id => `<label class="sr-only" for="${id}">${t('locLang')}</label><select class="pill-sel" id="${id}" data-set="l">${I.LANGS.map(([k, n]) => `<option value="${k}" ${k === I.lang ? 'selected' : ''}>${n}</option>`).join('')}</select>`;
-  const curSel = id => `<label class="sr-only" for="${id}">${t('currency')}</label><select class="pill-sel" id="${id}" data-set="cur">${I.CURS.map(c => `<option value="${c}" ${c === I.cur ? 'selected' : ''}>${c} ${I.SYM[c]}</option>`).join('')}</select>`;
+  const curSel = id => `<label class="sr-only" for="${id}">${t('currency')}</label><select class="pill-sel" id="${id}" data-set="cur">${I.CURS.map(c => `<option value="${c}" ${c === I.cur ? 'selected' : ''}>${c}</option>`).join('')}</select>`;
   const header = `
   <a class="skip" href="#main">${t('skip')}</a>
   <header class="site-header${page === 'home' ? '' : ' solid'}" id="hdr">
