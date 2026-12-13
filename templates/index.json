@@ -1,0 +1,25 @@
+{
+  "sections": {
+    "hero": { "type": "dr-hero", "blocks": { "p1": { "type": "panel", "settings": {} }, "p2": { "type": "panel", "settings": {} }, "p3": { "type": "panel", "settings": {} } }, "block_order": ["p1", "p2", "p3"], "settings": {} },
+    "ticker": { "type": "dr-ticker", "blocks": {
+      "t1": { "type": "item", "settings": { "text": "Born from rave culture" } },
+      "t2": { "type": "item", "settings": { "text": "Sector 01 · Amsterdam" } },
+      "t3": { "type": "item", "settings": { "text": "Hands free all night" } },
+      "t4": { "type": "item", "settings": { "text": "Ships from NL" } },
+      "t5": { "type": "item", "settings": { "text": "Drop 002 · Tees" } } }, "block_order": ["t1","t2","t3","t4","t5"], "settings": {} },
+    "manifesto": { "type": "dr-manifesto", "settings": {} },
+    "split": { "type": "dr-split", "blocks": {
+      "a": { "type": "tile", "settings": { "title": "Clothes", "label": "Drop 002" } },
+      "b": { "type": "tile", "settings": { "title": "Accessories", "label": "Drop 001" } } }, "block_order": ["a","b"], "settings": {} },
+    "new": { "type": "dr-product-grid", "settings": { "heading": "New arrival", "limit": 4 } },
+    "scene": { "type": "dr-scene", "blocks": {
+      "b1": { "type": "photo", "settings": { "fallback": "bag-motion.webp" } },
+      "b2": { "type": "photo", "settings": { "placeholder": "[PHOTO: crowd, flash, motion blur]" } },
+      "b3": { "type": "photo", "settings": { "fallback": "fan-motion.webp" } },
+      "b4": { "type": "photo", "settings": { "fallback": "bag-motion-2.webp" } },
+      "b5": { "type": "photo", "settings": { "placeholder": "[PHOTO: raised hands, warehouse, low light]" } },
+      "b6": { "type": "quote", "settings": {} } }, "block_order": ["b1","b2","b3","b4","b5","b6"], "settings": {} },
+    "community": { "type": "dr-statement", "settings": {} }
+  },
+  "order": ["hero", "ticker", "manifesto", "split", "new", "scene", "community"]
+}

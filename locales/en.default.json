@@ -1,0 +1,12 @@
+{
+  "general": { "skip": "Skip to content", "menu": "Main", "close": "Close" },
+  "cart": {
+    "title": "Your bag", "empty": "Empty. For now.", "subtotal": "Subtotal · VAT incl.",
+    "checkout": "Checkout", "shipping_note": "Shipping calculated at checkout", "open": "Bag", "remove": "Remove",
+    "less": "One less", "more": "One more"
+  },
+  "product": { "add": "Take it with you", "add_apparel": "Size / Add", "sold_out": "Gone", "unavailable": "Unavailable", "soon": "Soon", "more": "Take more with you", "all": "All gear" },
+  "collection": { "items": "items", "empty": "Nothing here yet." },
+  "newsletter": { "label": "Email address", "submit": "Sign up", "success": "You're on the list." },
+  "search": { "title": "Search", "placeholder": "Search gear", "results": "results" }
+}

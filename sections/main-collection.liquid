@@ -1,0 +1,41 @@
+{%- paginate collection.products by section.settings.per_page -%}
+<div class="page-top" style="padding-left:var(--pad);padding-right:var(--pad)">
+  <div class="shop-banner duo">
+    {%- if collection.image -%}
+      {{ collection.image | image_url: width: 2000 | image_tag: widths: '750, 1200, 2000', sizes: '100vw', alt: '' }}
+    {%- elsif section.settings.image != blank -%}
+      {{ section.settings.image | image_url: width: 2000 | image_tag: widths: '750, 1200, 2000', sizes: '100vw', alt: '' }}
+    {%- else -%}
+      <img src="{{ 'bag-jacket.webp' | asset_url }}" width="1024" height="1024" alt="">
+    {%- endif -%}
+    <h1 class="h-xl">{% if collection.handle == 'all' %}{{ section.settings.all_title }}{% else %}{{ collection.title }}{% endif %}</h1>
+    <span class="label">{{ collection.products_count | prepend: '0' | slice: -2, 2 }} {{ 'collection.items' | t | upcase }}</span>
+  </div>
+  {%- if section.settings.tabs != blank -%}
+    <nav class="tabs" aria-label="Categories">
+      {%- for link in section.settings.tabs.links -%}
+        <a href="{{ link.url }}"{% if link.current or link.url == collection.url %} aria-current="page"{% endif %}>{{ link.title }}</a>
+      {%- endfor -%}
+    </nav>
+  {%- endif -%}
+  <div class="grid" style="padding-bottom:48px">
+    {%- for product in collection.products -%}
+      {% render 'product-card', product: product %}
+    {%- else -%}
+      <p class="label empty-state">{{ 'collection.empty' | t }}</p>
+    {%- endfor -%}
+  </div>
+  {%- if paginate.pages > 1 -%}<nav class="pagination" aria-label="Pages">{{ paginate | default_pagination }}</nav>{%- endif -%}
+</div>
+{%- endpaginate -%}
+{% schema %}
+{
+  "name": "Collection",
+  "settings": [
+    { "type": "text", "id": "all_title", "label": "Title for 'all products'", "default": "All gear" },
+    { "type": "link_list", "id": "tabs", "label": "Category tabs menu", "info": "Create a menu with links to your collections (All, Bags, Accessories, Clothes)." },
+    { "type": "image_picker", "id": "image", "label": "Fallback banner image" },
+    { "type": "range", "id": "per_page", "label": "Products per page", "min": 8, "max": 48, "step": 4, "default": 24 }
+  ]
+}
+{% endschema %}

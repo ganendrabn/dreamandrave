@@ -1,0 +1,30 @@
+<section class="rouge" id="{{ section.settings.anchor | default: 'manifesto' }}">
+  <div class="rouge__img duo">
+    {%- if section.settings.image != blank -%}
+      {{ section.settings.image | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '600, 900, 1400', sizes: '(min-width: 900px) 50vw, 100vw' }}
+    {%- else -%}
+      <img src="{{ 'fan-motion.webp' | asset_url }}" width="900" height="1600" alt="Fan snapped open, face half in shadow" loading="lazy">
+    {%- endif -%}
+  </div>
+  <div class="rouge__txt rv">
+    <span class="pill">{{ section.settings.pill }}</span>
+    <p class="display-red">{{ section.settings.heading }}</p>
+    <div class="rte-inline">{{ section.settings.text }}</div>
+  </div>
+  <span class="vlabel" aria-hidden="true">{{ section.settings.vlabel }}</span>
+  <span class="vlabel vlabel--b" aria-hidden="true">{{ settings.coords | split: '·' | first }}</span>
+</section>
+{% schema %}
+{
+  "name": "D&R manifesto",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Anchor id", "default": "manifesto" },
+    { "type": "image_picker", "id": "image", "label": "Image (shown red duotone)" },
+    { "type": "text", "id": "pill", "label": "Pill label", "default": "Manifesto / 01" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "We don't sell festival accessories." },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>We make tools for people chasing the night. Phone, water, keys on you. Hands up, eyes open, nothing to hold.</p>" },
+    { "type": "text", "id": "vlabel", "label": "Vertical label", "default": "Dream & Rave" }
+  ],
+  "presets": [ { "name": "D&R manifesto" } ]
+}
+{% endschema %}

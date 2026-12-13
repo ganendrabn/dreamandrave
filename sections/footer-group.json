@@ -1,0 +1,1 @@
+{ "type": "footer", "name": "Footer group", "sections": { "footer": { "type": "footer", "blocks": { "gear": { "type": "menu", "settings": { "title": "Gear", "menu": "main-menu" } }, "help": { "type": "menu", "settings": { "title": "Help", "menu": "footer" } } }, "block_order": ["gear", "help"], "settings": {} } }, "order": ["footer"] }

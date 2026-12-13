@@ -1,0 +1,48 @@
+{%- comment -%} Video triptych in red duotone with giant display type that reads as sitting behind the subject (mix-blend multiply). {%- endcomment -%}
+<section class="hero" aria-label="Intro">
+  <div class="hero__media">
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign i = forloop.index
+        assign fallback = 'hero-' | append: i
+      -%}
+      {%- if block.settings.video != blank -%}
+        {{ block.settings.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, preload: 'metadata', image_size: '800x' }}
+      {%- elsif block.settings.image != blank -%}
+        {{ block.settings.image | image_url: width: 900 | image_tag: loading: 'eager' }}
+      {%- else -%}
+        <video autoplay muted loop playsinline preload="{% if i == 1 %}metadata{% else %}none{% endif %}" poster="{{ fallback | append: '.jpg' | asset_url }}"><source src="{{ fallback | append: '.mp4' | asset_url }}" type="video/mp4"></video>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+  <h1 class="hero__type">
+    {%- assign lines = section.settings.headline | newline_to_br | split: '<br />' -%}
+    {%- for l in lines -%}<span>{{ l | strip }}</span>{%- endfor -%}
+  </h1>
+  {%- if section.settings.coords != blank -%}<span class="label hero__coords">{{ section.settings.coords | newline_to_br }}</span>{%- endif -%}
+  <div class="hero__copy">
+    <div class="hero__meta">
+      <span class="label signal">{{ section.settings.label }}</span>
+      {%- if section.settings.cta_label != blank -%}<a class="link-u" href="{{ section.settings.cta_link | default: routes.all_products_collection_url }}">{{ section.settings.cta_label }} <span aria-hidden="true">→</span></a>{%- endif -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "D&R hero",
+  "settings": [
+    { "type": "textarea", "id": "headline", "label": "Headline (one line per row)", "default": "Hands free.\nFully in it.\nWe move." },
+    { "type": "textarea", "id": "coords", "label": "Corner label", "default": "128 BPM\n03:40 AM" },
+    { "type": "text", "id": "label", "label": "Drop label", "default": "Freedom in Motion · Drop 001" },
+    { "type": "text", "id": "cta_label", "label": "Link text", "default": "Enter" },
+    { "type": "url", "id": "cta_link", "label": "Link" }
+  ],
+  "blocks": [
+    { "type": "panel", "name": "Panel", "limit": 3, "settings": [
+      { "type": "video", "id": "video", "label": "Video", "info": "Grade it red duotone before upload: dark subject on a light wall works best with the headline effect." },
+      { "type": "image_picker", "id": "image", "label": "Image (if no video)" }
+    ] }
+  ],
+  "presets": [ { "name": "D&R hero", "blocks": [ { "type": "panel" }, { "type": "panel" }, { "type": "panel" } ] } ]
+}
+{% endschema %}

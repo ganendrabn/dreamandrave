@@ -1,0 +1,62 @@
+{%- comment -%} Generic text page: page, 404, policies-like content. {%- endcomment -%}
+<section class="section page-top" style="min-height:60vh">
+  {%- case request.page_type -%}
+    {%- when 'page' -%}
+      <span class="label">{{ section.settings.label }}</span>
+      <h1 class="h-xl" style="margin:16px 0 32px">{{ page.title }}</h1>
+      <div class="rte">{{ page.content }}</div>
+    {%- when '404' -%}
+      <span class="label">ERROR 404 · SECTOR UNKNOWN</span>
+      <h1 class="h-xl" style="margin:16px 0 28px">Wrong room.</h1>
+      <a class="link-u" href="{{ routes.root_url }}">Back to the floor <span aria-hidden="true">→</span></a>
+    {%- when 'list-collections' -%}
+      <h1 class="h-xl" style="margin-bottom:32px">Gear</h1>
+      <div class="tabs">{%- for c in collections -%}<a href="{{ c.url }}">{{ c.title }}</a>{%- endfor -%}</div>
+    {%- when 'blog' -%}
+      <h1 class="h-xl" style="margin-bottom:32px">{{ blog.title }}</h1>
+      {%- paginate blog.articles by 12 -%}
+      <div class="grid">
+        {%- for article in blog.articles -%}
+          <a class="card rv" href="{{ article.url }}"><div class="card__img duo">{%- if article.image -%}{{ article.image | image_url: width: 900 | image_tag: loading: 'lazy' }}{%- else -%}<div class="ph" style="height:100%">[PHOTO]</div>{%- endif -%}</div>
+          <div class="card__meta"><span class="card__name">{{ article.title }}</span><span class="card__price">{{ article.published_at | date: '%d.%m.%y' }}</span></div></a>
+        {%- endfor -%}
+      </div>
+      {%- if paginate.pages > 1 -%}<nav class="pagination">{{ paginate | default_pagination }}</nav>{%- endif -%}
+      {%- endpaginate -%}
+    {%- when 'article' -%}
+      <span class="label">{{ article.published_at | date: '%d.%m.%Y' }} · {{ blog.title }}</span>
+      <h1 class="h-xl" style="margin:16px 0 32px">{{ article.title }}</h1>
+      {%- if article.image -%}<div class="duo" style="margin-bottom:32px">{{ article.image | image_url: width: 2000 | image_tag: widths: '750, 1200, 2000', sizes: '100vw' }}</div>{%- endif -%}
+      <div class="rte">{{ article.content }}</div>
+    {%- when 'search' -%}
+      <h1 class="h-xl" style="margin-bottom:24px">{{ 'search.title' | t }}</h1>
+      <form action="{{ routes.search_url }}" method="get" role="search" style="max-width:560px;margin-bottom:32px">
+        <label class="sr-only" for="q">{{ 'search.placeholder' | t }}</label>
+        <input class="form-input" id="q" type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'search.placeholder' | t }}">
+        <input type="hidden" name="type" value="product">
+      </form>
+      {%- if search.performed -%}
+        <p class="label">{{ search.results_count }} {{ 'search.results' | t }}</p>
+        <div class="grid" style="margin-top:20px">{%- for item in search.results -%}{%- if item.object_type == 'product' -%}{% render 'product-card', product: item %}{%- endif -%}{%- endfor -%}</div>
+      {%- endif -%}
+    {%- when 'cart' -%}
+      <h1 class="h-xl" style="margin-bottom:24px">{{ 'cart.title' | t }}</h1>
+      {%- if cart.item_count > 0 -%}
+        <form action="{{ routes.cart_url }}" method="post" style="max-width:720px">
+          {%- for item in cart.items -%}
+            <div class="line">{{ item.image | image_url: width: 200 | image_tag: alt: '' }}
+              <div><a class="line__name" href="{{ item.url }}">{{ item.product.title }}</a>{% unless item.product.has_only_default_variant %}<div class="label">{{ item.variant.title }}</div>{% endunless %}
+                <label class="sr-only" for="u-{{ forloop.index }}">Qty</label><input class="form-input" style="width:90px;margin-top:6px;padding:6px 10px" id="u-{{ forloop.index }}" type="number" min="0" name="updates[]" value="{{ item.quantity }}"></div>
+              <span>{{ item.final_line_price | money }}</span></div>
+          {%- endfor -%}
+          <div class="row" style="margin:24px 0"><span class="label">{{ 'cart.subtotal' | t }}</span><span class="pdp__price">{{ cart.total_price | money }}</span></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="submit" name="update" style="background:var(--graphite);color:var(--white)">Update</button><button class="btn" type="submit" name="checkout">{{ 'cart.checkout' | t }}</button></div>
+        </form>
+      {%- else -%}
+        <p class="label">{{ 'cart.empty' | t }}</p><p style="margin-top:20px"><a class="link-u" href="{{ routes.all_products_collection_url }}">{{ 'product.all' | t }} →</a></p>
+      {%- endif -%}
+  {%- endcase -%}
+</section>
+{% schema %}
+{ "name": "Page content", "settings": [ { "type": "text", "id": "label", "label": "Label above page title", "default": "D&R" } ] }
+{% endschema %}

@@ -1,0 +1,18 @@
+<div class="ticker" aria-hidden="true"><div class="ticker__track">
+  {%- for n in (1..2) -%}
+    {%- for block in section.blocks -%}<span>{{ block.settings.text }}</span><span><b>⛓</b></span>{%- endfor -%}
+  {%- endfor -%}
+</div></div>
+{% schema %}
+{
+  "name": "D&R ticker",
+  "blocks": [ { "type": "item", "name": "Item", "settings": [ { "type": "text", "id": "text", "label": "Text", "default": "Born from rave culture" } ] } ],
+  "presets": [ { "name": "D&R ticker", "blocks": [
+    { "type": "item", "settings": { "text": "Born from rave culture" } },
+    { "type": "item", "settings": { "text": "Sector 01 · Amsterdam" } },
+    { "type": "item", "settings": { "text": "Hands free all night" } },
+    { "type": "item", "settings": { "text": "Ships from NL" } },
+    { "type": "item", "settings": { "text": "Drop 002 · Tees" } }
+  ] } ]
+}
+{% endschema %}

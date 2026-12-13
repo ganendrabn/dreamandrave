@@ -1,0 +1,16 @@
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="{{ 'cart.title' | t }}" hidden
+  data-empty="{{ 'cart.empty' | t | escape }}" data-less="{{ 'cart.less' | t | escape }}" data-more="{{ 'cart.more' | t | escape }}">
+  <div class="drawer__bg" data-cart-close></div>
+  <div class="drawer__panel">
+    <div class="drawer__head">
+      <span class="label" style="color:var(--white)">{{ 'cart.title' | t }}</span>
+      <button class="drawer__x" data-cart-close aria-label="{{ 'general.close' | t }}">✕</button>
+    </div>
+    <div class="drawer__items" id="cart-items"></div>
+    <form class="drawer__foot" action="{{ routes.cart_url }}" method="post">
+      <div class="row"><span class="label">{{ 'cart.subtotal' | t }}</span><span id="cart-total" class="pdp__price">{{ cart.total_price | money }}</span></div>
+      <button class="btn" id="checkout" type="submit" name="checkout">{{ 'cart.checkout' | t }}</button>
+      <span class="label" style="font-size:12px">{{ 'cart.shipping_note' | t }}</span>
+    </form>
+  </div>
+</div>

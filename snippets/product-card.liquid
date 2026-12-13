@@ -1,0 +1,36 @@
+{%- comment -%} Renders a product card. Accepts: product {%- endcomment -%}
+{%- liquid
+  assign tag = product.metafields.custom.drop_label.value | default: ''
+  if tag == blank
+    for t in product.tags
+      if t contains 'DROP' or t contains 'SECTOR'
+        assign tag = t
+        break
+      endif
+    endfor
+  endif
+-%}
+<a class="card rv" href="{{ product.url }}">
+  <div class="card__img">
+    {%- if tag != blank -%}
+      <span class="card__tag{% if tag contains 'DROP' %} signal{% endif %}">{{ tag | upcase }}</span>
+    {%- elsif product.available == false -%}
+      <span class="card__tag">{{ 'product.sold_out' | t | upcase }}</span>
+    {%- endif -%}
+    {%- if product.featured_media -%}
+      {{ product.featured_media | image_url: width: 900 | image_tag: loading: 'lazy', widths: '360, 540, 720, 900', sizes: '(min-width: 1000px) 25vw, 50vw', alt: product.featured_media.alt | default: product.title }}
+      {%- if product.media[1] -%}
+        {{ product.media[1] | image_url: width: 900 | image_tag: loading: 'lazy', alt: '', aria-hidden: 'true' }}
+      {%- endif -%}
+    {%- else -%}
+      <div class="ph" style="height:100%">[PHOTO: {{ product.title | escape }}]</div>
+    {%- endif -%}
+  </div>
+  <div class="card__meta">
+    <span class="card__name">{{ product.title }}</span>
+    <span class="card__price">
+      {%- if product.price_varies -%}From {% endif -%}{{ product.price | money }}
+      {%- if product.compare_at_price > product.price -%}<s>{{ product.compare_at_price | money }}</s>{%- endif -%}
+    </span>
+  </div>
+</a>

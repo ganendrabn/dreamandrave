@@ -1,0 +1,128 @@
+{%- liquid
+  assign current = product.selected_or_first_available_variant
+  assign is_apparel = false
+  for option in product.options
+    assign o = option | downcase
+    if o == 'size' or o == 'maat'
+      assign is_apparel = true
+    endif
+  endfor
+  assign tagline = product.metafields.custom.tagline.value
+  assign specs = product.metafields.custom.specs.value
+  assign care = product.metafields.custom.care.value
+-%}
+<article class="pdp">
+  <div class="pdp__gallery">
+    {%- for media in product.media -%}
+      {%- case media.media_type -%}
+        {%- when 'video' -%}{{ media | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false }}
+        {%- when 'external_video' -%}{{ media | external_video_tag }}
+        {%- else -%}
+          {%- liquid
+            assign loading = 'lazy'
+            if forloop.first
+              assign loading = 'eager'
+            endif
+            assign alt = media.alt | default: product.title
+          -%}
+          {{ media | image_url: width: 1600 | image_tag: widths: '600, 900, 1200, 1600', sizes: '(min-width: 960px) 60vw, 88vw', loading: loading, alt: alt }}
+      {%- endcase -%}
+    {%- else -%}
+      <div class="ph" style="aspect-ratio:4/5">[PHOTO: in motion, worn at night]</div>
+    {%- endfor -%}
+  </div>
+  <div class="pdp__info">
+    <span class="label">{{ product.type | default: product.vendor }}</span>
+    <div class="pdp__title" style="margin-top:10px">
+      <h1>{{ product.title }}</h1>
+      <span class="pdp__price" id="pdp-price">{{ current.price | money }}</span>
+    </div>
+    {%- if tagline != blank -%}<p class="pdp__line">{{ tagline }}</p>{%- endif -%}
+    {%- if section.settings.show_description and product.description != blank -%}
+      <div class="pdp__story rte">{{ product.description }}</div>
+    {%- endif -%}
+    {%- if specs != blank -%}
+      <dl class="specs">
+        {%- assign rows = specs | newline_to_br | split: '<br />' -%}
+        {%- for row in rows -%}
+          {%- assign kv = row | split: '/' -%}
+          {%- if kv.size > 1 -%}<dt>{{ kv[0] | strip }} /</dt><dd>{{ row | remove_first: kv[0] | remove_first: '/' | strip }}</dd>{%- endif -%}
+        {%- endfor -%}
+      </dl>
+    {%- endif -%}
+    {%- for block in section.blocks -%}
+      {%- case block.type -%}
+        {%- when 'collapsible' -%}
+          {%- liquid
+            assign body = block.settings.content
+            if block.settings.source == 'care' and care != blank
+              assign body = care | newline_to_br
+            endif
+          -%}
+          {%- if block.settings.apparel_only == false or is_apparel -%}
+            {%- if body != blank or block.settings.page != blank -%}
+              <details class="acc" {{ block.shopify_attributes }}><summary>{{ block.settings.heading }}</summary>
+                <div class="acc__body rte">{{ body }}{% if block.settings.page != blank %}{{ block.settings.page.content }}{% endif %}</div>
+              </details>
+            {%- endif -%}
+          {%- endif -%}
+      {%- endcase -%}
+    {%- endfor -%}
+    {%- form 'product', product, class: 'buy', data-product-form: '' -%}
+      {%- if product.has_only_default_variant -%}
+        <input type="hidden" name="id" value="{{ current.id }}">
+      {%- else -%}
+        <label class="sr-only" for="variant-{{ section.id }}">{{ product.options | join: ' / ' }}</label>
+        <select id="variant-{{ section.id }}" name="id">
+          {%- for v in product.variants -%}
+            <option value="{{ v.id }}" data-price="{{ v.price | money | escape }}" data-available="{{ v.available }}"{% if v == current %} selected{% endif %}{% unless v.available %} disabled{% endunless %}>{{ v.title }}{% unless v.available %} · {{ 'product.sold_out' | t | downcase }}{% endunless %}</option>
+          {%- endfor -%}
+        </select>
+      {%- endif -%}
+      {%- assign label = 'product.add' | t -%}
+      {%- if is_apparel -%}{%- assign label = 'product.add_apparel' | t -%}{%- endif -%}
+      <button class="btn" type="submit" data-label="{{ label | escape }}" data-soldout="{{ 'product.sold_out' | t | escape }}"{% unless current.available %} disabled{% endunless %}>
+        {%- if current.available -%}{{ label }}{%- else -%}{{ 'product.sold_out' | t }}{%- endif -%}
+      </button>
+    {%- endform -%}
+  </div>
+</article>
+{%- if section.settings.related != blank -%}
+<section class="section">
+  <div class="section-head"><h2 class="h-m">{{ 'product.more' | t }}</h2><a class="link-u" href="{{ routes.all_products_collection_url }}">{{ 'product.all' | t }} <span aria-hidden="true">→</span></a></div>
+  <div class="grid">
+    {%- assign n = 0 -%}
+    {%- for p in section.settings.related.products -%}
+      {%- if p.id != product.id and n < 4 -%}{% render 'product-card', product: p %}{%- assign n = n | plus: 1 -%}{%- endif -%}
+    {%- endfor -%}
+  </div>
+</section>
+{%- endif -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org", "@type": "Product",
+  "name": {{ product.title | json }},
+  "image": [{% for m in product.media limit: 6 %}{% if m.preview_image %}{{ m.preview_image | image_url: width: 1200 | prepend: 'https:' | json }}{% unless forloop.last %},{% endunless %}{% endif %}{% endfor %}],
+  "description": {{ product.description | strip_html | truncate: 500 | json }},
+  "brand": { "@type": "Brand", "name": {{ shop.name | json }} },
+  "offers": [{% for v in product.variants %}{ "@type": "Offer", "sku": {{ v.sku | json }}, "price": {{ v.price | divided_by: 100.0 | json }}, "priceCurrency": {{ cart.currency.iso_code | json }}, "availability": "https://schema.org/{% if v.available %}InStock{% else %}OutOfStock{% endif %}", "url": {{ request.origin | append: v.url | json }} }{% unless forloop.last %},{% endunless %}{% endfor %}]
+}
+</script>
+{% schema %}
+{
+  "name": "Product",
+  "settings": [
+    { "type": "checkbox", "id": "show_description", "label": "Show product description", "default": true },
+    { "type": "collection", "id": "related", "label": "'Take more with you' collection" }
+  ],
+  "blocks": [
+    { "type": "collapsible", "name": "Accordion", "settings": [
+      { "type": "text", "id": "heading", "label": "Heading", "default": "Details" },
+      { "type": "select", "id": "source", "label": "Content source", "options": [ { "value": "static", "label": "Text below" }, { "value": "care", "label": "Product metafield custom.care (falls back to text)" } ], "default": "static" },
+      { "type": "richtext", "id": "content", "label": "Text" },
+      { "type": "page", "id": "page", "label": "Or show a page" },
+      { "type": "checkbox", "id": "apparel_only", "label": "Only on products with a Size option", "default": false }
+    ] }
+  ]
+}
+{% endschema %}

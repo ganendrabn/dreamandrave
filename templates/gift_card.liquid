@@ -1,0 +1,5 @@
+{% layout none %}
+<!doctype html><html lang="{{ request.locale.iso_code }}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{{ shop.name }} · Gift card</title>{{ 'dr.css' | asset_url | stylesheet_tag }}</head>
+<body><main class="section" style="text-align:center"><img src="{{ 'logo.svg' | asset_url }}" alt="{{ shop.name | escape }}" width="100" height="62" style="margin:0 auto 24px">
+<h1 class="h-l">{{ gift_card.initial_value | money }}</h1><p class="label" style="margin:16px 0">{{ gift_card.code | format_code }}</p>
+{%- if gift_card.expired == false and gift_card.enabled -%}<a class="btn" href="{{ shop.url }}">Use it</a>{%- endif -%}</main></body></html>

@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "main": { "type": "main-product", "blocks": {
+      "details": { "type": "collapsible", "settings": { "heading": "Details", "source": "static", "content": "<p>Ships with everything shown. Questions: info@dreamandrave.com</p>" } },
+      "care": { "type": "collapsible", "settings": { "heading": "Care", "source": "care", "content": "<p>[TBD: care instructions per product]</p>" } },
+      "shipping": { "type": "collapsible", "settings": { "heading": "Shipping & returns", "source": "static", "content": "<p>Ships from the Netherlands. Delivery in 5–8 business days. All taxes included, no import fees inside the EU. Full terms: <a href=\"/policies/shipping-policy\">shipping</a> · <a href=\"/policies/refund-policy\">returns</a>.</p>" } },
+      "size": { "type": "collapsible", "settings": { "heading": "Size guide", "source": "static", "content": "<p>[TBD: measurements per size]</p>", "apparel_only": true } }
+    }, "block_order": ["details", "care", "shipping", "size"], "settings": { "show_description": true } }
+  },
+  "order": ["main"]
+}

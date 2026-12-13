@@ -1,0 +1,67 @@
+{%- if section.settings.show_photo -%}
+<section class="foot-photo duo" aria-label="{{ section.settings.statement | strip_html | escape }}">
+  {%- if section.settings.image != blank -%}
+    {{ section.settings.image | image_url: width: 2000 | image_tag: loading: 'lazy', widths: '750, 1200, 1600, 2000', sizes: '100vw' }}
+  {%- else -%}
+    <img src="{{ 'bag-back.webp' | asset_url }}" width="697" height="837" alt="Back of a black jacket with red linework, the D&amp;R bag slung across it" loading="lazy">
+  {%- endif -%}
+  {%- if section.settings.label != blank -%}<span class="label">{{ section.settings.label }}</span>{%- endif -%}
+  <div class="h-xl">{{ section.settings.statement }}</div>
+</section>
+{%- endif -%}
+<footer class="site-footer">
+  <div class="foot-grid">
+    <div class="news">
+      <h3>{{ section.settings.news_title }}</h3>
+      <p>{{ section.settings.news_text }}</p>
+      {%- form 'customer', id: 'footer-news', data-news: '' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        {%- if form.posted_successfully? -%}<p class="form-msg">{{ 'newsletter.success' | t }}</p>{%- endif -%}
+        {%- if form.errors -%}<p class="form-msg">{{ form.errors.messages['email'] }}</p>{%- endif -%}
+        <label class="sr-only" for="news-email">{{ 'newsletter.label' | t }}</label>
+        <input id="news-email" type="email" name="contact[email]" placeholder="{{ 'newsletter.label' | t }}" required autocomplete="email">
+        <button type="submit" aria-label="{{ 'newsletter.submit' | t }}">→</button>
+      {%- endform -%}
+    </div>
+    {%- for block in section.blocks -%}
+      <div {{ block.shopify_attributes }}>
+        <h3>{{ block.settings.menu.title | default: block.settings.title }}</h3>
+        <ul>{%- for link in block.settings.menu.links -%}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{%- endfor -%}</ul>
+      </div>
+    {%- endfor -%}
+    <div>
+      <h3>D&amp;R</h3>
+      <ul>
+        {%- if settings.instagram != blank -%}<li><a href="{{ settings.instagram }}" rel="noopener">Instagram</a></li>{%- endif -%}
+        {%- if settings.tiktok != blank -%}<li><a href="{{ settings.tiktok }}" rel="noopener">TikTok</a></li>{%- endif -%}
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <nav aria-label="Legal">
+      {%- for policy in shop.policies -%}<a href="{{ policy.url }}">{{ policy.title }}</a>{%- endfor -%}
+    </nav>
+    <span class="label">© {{ 'now' | date: '%Y' }} {{ shop.name }} · Netherlands</span>
+  </div>
+  {%- if section.settings.legal != blank -%}<p class="legal-id">{{ section.settings.legal }}</p>{%- endif -%}
+</footer>
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    { "type": "checkbox", "id": "show_photo", "label": "Show big photo above footer", "default": true },
+    { "type": "image_picker", "id": "image", "label": "Photo", "info": "Shown in the red duotone." },
+    { "type": "text", "id": "label", "label": "Technical label", "default": "SECTOR 00 · AFTER HOURS" },
+    { "type": "richtext", "id": "statement", "label": "Statement", "default": "<p>Same floor. New night.</p>" },
+    { "type": "text", "id": "news_title", "label": "Newsletter heading", "default": "Get the drop" },
+    { "type": "text", "id": "news_text", "label": "Newsletter text", "default": "One email when something new lands. Nothing else." },
+    { "type": "text", "id": "legal", "label": "Legal line", "default": "Prices include VAT. KvK 91932130 · VAT NL865821392B01 · info@dreamandrave.com" }
+  ],
+  "blocks": [
+    { "type": "menu", "name": "Link column", "limit": 3, "settings": [
+      { "type": "text", "id": "title", "label": "Heading (if menu has none)" },
+      { "type": "link_list", "id": "menu", "label": "Menu", "default": "footer" }
+    ] }
+  ]
+}
+{% endschema %}

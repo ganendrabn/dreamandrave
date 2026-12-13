@@ -1,0 +1,18 @@
+[
+  { "name": "theme_info", "theme_name": "Dream & Rave", "theme_version": "0.1.0", "theme_author": "Dream & Rave", "theme_documentation_url": "https://github.com/ganendrabn/dreamandrave", "theme_support_url": "https://github.com/ganendrabn/dreamandrave" },
+  {
+    "name": "Brand",
+    "settings": [
+      { "type": "image_picker", "id": "logo", "label": "Logo (light, for dark backgrounds)", "info": "Leave empty to use the D&R SVG wordmark bundled with the theme." },
+      { "type": "image_picker", "id": "favicon", "label": "Favicon" },
+      { "type": "text", "id": "coords", "label": "Coordinates label", "default": "52.3676° N · 4.9041° E" }
+    ]
+  },
+  {
+    "name": "Social",
+    "settings": [
+      { "type": "url", "id": "instagram", "label": "Instagram", "default": "https://www.instagram.com/dreamandraveofficial/" },
+      { "type": "url", "id": "tiktok", "label": "TikTok", "default": "https://www.tiktok.com/@dreamandraveofficial" }
+    ]
+  }
+]

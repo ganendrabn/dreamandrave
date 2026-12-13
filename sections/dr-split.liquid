@@ -1,0 +1,40 @@
+<section class="split" aria-label="Categories">
+  {%- for block in section.blocks -%}
+    {%- liquid
+      assign c = block.settings.collection
+      assign url = c.url | default: routes.all_products_collection_url
+      assign fallback = 'tee2-back.webp'
+      if forloop.index == 2
+        assign fallback = 'bag-detail.webp'
+      endif
+    -%}
+    <a class="duo duo--reveal" href="{{ url }}" {{ block.shopify_attributes }}>
+      {%- if block.settings.image != blank -%}
+        {{ block.settings.image | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '600, 900, 1400', sizes: '(min-width: 760px) 50vw, 100vw' }}
+      {%- elsif c.featured_image -%}
+        {{ c.featured_image | image_url: width: 1400 | image_tag: loading: 'lazy' }}
+      {%- else -%}
+        <img src="{{ fallback | asset_url }}" alt="" loading="lazy" width="1400" height="1400">
+      {%- endif -%}
+      <span class="split__t"><span>{{ block.settings.title | default: c.title }}</span></span>
+      <span class="label split__l">{{ block.settings.label }}</span>
+      {%- if c -%}<span class="label split__r">{{ c.products_count | prepend: '0' | slice: -2, 2 }} {{ 'collection.items' | t }}</span>{%- endif -%}
+    </a>
+  {%- endfor -%}
+</section>
+{% schema %}
+{
+  "name": "D&R split categories",
+  "max_blocks": 2,
+  "blocks": [ { "type": "tile", "name": "Tile", "settings": [
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "text", "id": "title", "label": "Title" },
+    { "type": "text", "id": "label", "label": "Corner label" },
+    { "type": "image_picker", "id": "image", "label": "Image (red duotone, true colour on hover)" }
+  ] } ],
+  "presets": [ { "name": "D&R split categories", "blocks": [
+    { "type": "tile", "settings": { "title": "Clothes", "label": "Drop 002" } },
+    { "type": "tile", "settings": { "title": "Accessories", "label": "Drop 001" } }
+  ] } ]
+}
+{% endschema %}
