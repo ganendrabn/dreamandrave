@@ -3,10 +3,19 @@
 (() => {
   const D = window.DR;
   const $ = (s, r = document) => r.querySelector(s);
-  const eur = n => n == null ? '[TBD]' : '€' + n.toFixed(2).replace('.', ',');
+  const eur = n => n == null ? 'Soon' : '€' + n.toFixed(2).replace('.', ',');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const img = (src, w) => src.startsWith('/') ? src : D.img(src, w);
   window.dataLayer = window.dataLayer || [];
+  const setMeta = (title, desc, path, image) => {
+    document.title = title;
+    const m = (sel, attr, val) => { const el = document.querySelector(sel); if (el && val) el.setAttribute(attr, val); };
+    m('meta[name="description"]', 'content', desc); m('meta[property="og:title"]', 'content', title); m('meta[name="twitter:title"]', 'content', title);
+    m('meta[property="og:description"]', 'content', desc); m('meta[name="twitter:description"]', 'content', desc);
+    const url = location.origin + path; m('link[rel="canonical"]', 'href', url); m('meta[property="og:url"]', 'content', url);
+    if (image) { m('meta[property="og:image"]', 'content', image); m('meta[name="twitter:image"]', 'content', image); }
+  };
+  const ld = obj => { const s = document.createElement('script'); s.type = 'application/ld+json'; s.textContent = JSON.stringify(obj); document.head.appendChild(s); };
   const track = (event, data = {}) => window.dataLayer.push({ event, ...data });
 
   /* ---------- header / footer / drawer ---------- */
@@ -24,9 +33,9 @@
     <button type="button" class="bag-pill" data-cart-open aria-haspopup="dialog">Bag (<span class="cart-count">0</span>)</button>
   </header>`;
   const footer = `
-  <section class="foot-photo duo" aria-label="Freedom in Motion">
-    <img src="/assets/media/bag-back.webp" alt="Back of a black jacket with red linework, the D&amp;R bag slung across it" loading="lazy">
-    <span class="label">SECTOR 00 · AFTER HOURS</span>
+  <section class="foot-photo" aria-label="Freedom in Motion">
+    <img src="/assets/media/scene-stage.webp" alt="Packed room facing a stage under the lights" loading="lazy">
+    <span class="label">52.3676° N · 4.9041° E</span>
     <p class="h-xl">Same floor.<br>New night.</p>
   </section>
   <footer class="site-footer">
@@ -125,7 +134,7 @@
   const card = p => `
     <a class="card rv" href="/product?p=${p.handle}">
       <div class="card__img">
-        <span class="card__tag${p.label.startsWith('DROP') ? ' signal' : ''}">${esc(p.label)}</span>
+        ${p.isNew ? '<span class="card__tag">New</span>' : ''}
         <img src="${img(p.images[0], 700)}" alt="${esc(p.name)}" loading="lazy">
         ${p.images[1] ? `<img src="${img(p.images[1], 700)}" alt="" loading="lazy" aria-hidden="true">` : ''}
       </div>
@@ -141,12 +150,13 @@
     const c = new URLSearchParams(location.search).get('c') || 'all';
     const titles = { all: 'All gear', bags: 'Bags', accessories: 'Accessories', clothes: 'Clothes' };
     $('#shop-title').textContent = titles[c] || 'All gear';
-    document.title = (titles[c] || 'All gear') + ' · Dream & Rave';
+    const descs = { bags: 'The D&R Ravebag. Phone, water, keys on you, hands free all night. VAT included, ships from the Netherlands.', accessories: 'Fans, ribbons, carabiners and bottlecaps for the Ravebag and the floor. VAT included, ships from the Netherlands.', clothes: 'D&R tees. Black, heavy, oversized, made for the floor.' };
+    if (c !== 'all') setMeta((titles[c] || 'All gear') + ' · Dream & Rave', descs[c], '/shop?c=' + c);
     document.querySelectorAll('.tabs a').forEach(a => { if ((a.dataset.c) === c) a.setAttribute('aria-current', 'page'); });
     const list = D.products.filter(p => c === 'all' || p.cat === c);
     $('#shop-count').textContent = String(list.length).padStart(2, '0') + ' ITEMS';
     $('#shop-grid').innerHTML = list.map(card).join('');
-    const banner = { bags: '/assets/media/bag-jacket.webp', clothes: '/assets/media/tee1-back.webp', accessories: '/assets/media/fan-motion.webp' }[c] || '/assets/media/bag-detail.webp';
+    const banner = { bags: '/assets/media/scene-bag.webp', clothes: '/assets/media/scene-duo.webp', accessories: '/assets/media/scene-red.webp' }[c] || '/assets/media/scene-booth.webp';
     $('#shop-banner').src = banner;
   }
 
@@ -154,7 +164,12 @@
   if (page === 'product') {
     const h = new URLSearchParams(location.search).get('p');
     const p = D.products.find(x => x.handle === h) || D.products[0];
-    document.title = p.name + ' · Dream & Rave';
+    const pimg = p.images[0] ? (p.images[0].startsWith('/') ? location.origin + p.images[0] : D.img(p.images[0], 1200)) : null;
+    setMeta(p.name + ' · Dream & Rave', `${p.line} ${p.story}`.replace(/\s+/g, ' ').slice(0, 155), '/product?p=' + p.handle, pimg);
+    ld({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: location.origin + '/' },
+      { '@type': 'ListItem', position: 2, name: 'Gear', item: location.origin + '/shop' },
+      { '@type': 'ListItem', position: 3, name: p.name, item: location.origin + '/product?p=' + p.handle } ] });
     track('view_item', { handle: p.handle });
     const live = p.variants.length > 0;
     const opts = p.variants.map((v, i) => `<option value="${v.id}" ${v.soldOut ? 'disabled' : ''} ${i === p.variants.findIndex(x => !x.soldOut) ? 'selected' : ''}>${esc(v.title)}${v.soldOut ? ' · gone' : ''}</option>`).join('');
@@ -162,14 +177,14 @@
       <div class="pdp__gallery">${p.images.map((s, i) => `<img src="${img(s, 1400)}" alt="${esc(p.name)}, photo ${i + 1}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}>`).join('')}</div>
       <div class="pdp__info">
         <span class="label">${esc(p.label)} · ${esc(p.cat)}</span>
-        <div class="pdp__title" style="margin-top:10px"><h1>${esc(p.name)}</h1><span class="pdp__price" id="pdp-price">${p.price == null ? '[TBD]' : eur(p.price)}</span></div>
+        <div class="pdp__title" style="margin-top:10px"><h1>${esc(p.name)}</h1><span class="pdp__price" id="pdp-price">${eur(p.price)}</span></div>
         <p class="pdp__line">${esc(p.line)}</p>
         <p class="pdp__story">${esc(p.story)}</p>
         <dl class="specs">${p.specs.map(([k, v]) => `<dt>${esc(k)} /</dt><dd>${esc(v)}</dd>`).join('')}</dl>
         <details class="acc"><summary>Details</summary><div class="acc__body">${esc(p.story)} ${p.handle === 'ravebag' ? 'Every bag ships with a fan and a bottlecap.' : ''}</div></details>
-        <details class="acc"><summary>Care</summary><div class="acc__body">${esc(p.care)}</div></details>
+        ${p.care && !p.care.includes('TBD') ? `<details class="acc"><summary>Care</summary><div class="acc__body">${esc(p.care)}</div></details>` : ''}
         <details class="acc"><summary>Shipping &amp; returns</summary><div class="acc__body">Ships from the Netherlands. Delivery in 5–8 business days. All taxes included in the price, no import fees inside the EU. Full terms: <a href="${D.shop}/policies/shipping-policy">shipping</a> · <a href="${D.shop}/policies/refund-policy">returns</a>.</div></details>
-        ${p.cat === 'clothes' ? `<details class="acc"><summary>Size guide</summary><div class="acc__body">[TBD: measurements per size from the client]</div></details>` : ''}
+        ${p.cat === 'clothes' ? `<details class="acc"><summary>Size guide</summary><div class="acc__body">Size chart lands with the drop.</div></details>` : ''}
         <div class="buy ${p.optionName && live ? '' : 'buy--single'}">
           ${p.optionName && live ? `<label class="sr-only" for="variant">${esc(p.optionName)}</label><select id="variant">${opts}</select>` : ''}
           <button class="btn" id="add" ${live ? '' : 'disabled'}>${live ? (p.cat === 'clothes' ? 'Size / Add' : 'Take it with you') : 'Dropping soon'}</button>
@@ -183,11 +198,30 @@
     // Product schema
     if (p.price != null) {
       const ld = { '@context': 'https://schema.org', '@type': 'Product', name: p.name, image: p.images.map(s => s.startsWith('/') ? location.origin + s : s), description: p.story, brand: { '@type': 'Brand', name: 'Dream & Rave' },
-        offers: { '@type': 'AggregateOffer', priceCurrency: 'EUR', lowPrice: Math.min(...p.variants.map(v => v.price)), highPrice: Math.max(...p.variants.map(v => v.price)), availability: 'https://schema.org/InStock' } };
+        sku: p.handle, offers: { '@type': 'AggregateOffer', offerCount: p.variants.length, url: location.origin + '/product?p=' + p.handle, priceCurrency: 'EUR', lowPrice: Math.min(...p.variants.map(v => v.price)), highPrice: Math.max(...p.variants.map(v => v.price)), availability: 'https://schema.org/InStock' } };
       const s = document.createElement('script'); s.type = 'application/ld+json'; s.textContent = JSON.stringify(ld); document.head.appendChild(s);
     }
     $('#more').innerHTML = D.products.filter(x => x.handle !== p.handle && x.price != null).slice(0, 4).map(card).join('');
   }
+
+  /* ---------- intro (home) ---------- */
+  const intro = document.getElementById('intro');
+  if (intro && !document.documentElement.classList.contains('no-intro')) {
+    document.documentElement.style.overflow = 'hidden';
+    const timers = []; const at = (ms, fn) => timers.push(setTimeout(fn, ms));
+    const finish = () => { timers.forEach(clearTimeout); sessionStorage.setItem('dr-intro', '1'); intro.classList.add('done'); document.documentElement.style.overflow = ''; setTimeout(() => intro.remove(), 600); };
+    intro.querySelector('.intro__skip').addEventListener('click', finish);
+    addEventListener('keydown', e => { if (e.key === 'Escape') finish(); }, { once: true });
+    const n = intro.querySelector('.intro__n'); const t0 = performance.now();
+    requestAnimationFrame(() => intro.classList.add('loading'));
+    const count = () => { const p = Math.min(1, (performance.now() - t0) / 900); n.textContent = String(Math.round(p * 100)).padStart(3, '0'); if (p < 1) requestAnimationFrame(count); };
+    requestAnimationFrame(count);
+    const imgs = [...intro.querySelectorAll('.intro__stack img')];
+    at(1000, () => intro.classList.add('stacking'));
+    imgs.forEach((im, i) => at(1050 + i * 140, () => im.classList.add('on')));
+    at(1050 + imgs.length * 140 + 150, () => imgs.at(-1).classList.add('full'));
+    at(1050 + imgs.length * 140 + 900, finish);
+  } else intro?.remove();
 
   /* ---------- newsletter + reveal ---------- */
   document.addEventListener('submit', e => { if (e.target.matches('[data-news]')) track('newsletter_signup'); });

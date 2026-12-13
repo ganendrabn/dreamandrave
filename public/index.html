@@ -1,80 +1,86 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0A0A0A">
 <link rel="icon" href="/assets/media/logo.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600&family=Crimson+Pro:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/crimson-pro-500-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts.css">
 <link rel="stylesheet" href="/assets/style.css">
-<title>Dream &amp; Rave · Freedom in Motion</title>
-<meta name="description" content="Gear for the people who stay until the lights come on. Ravebag, fans, tees. Shipped from the Netherlands.">
-<meta property="og:title" content="Dream &amp; Rave"><meta property="og:description" content="Freedom in Motion."><meta property="og:image" content="/assets/media/bag-jacket.webp">
-<link rel="preload" as="image" href="/assets/media/hero-1.jpg">
+<title>Dream &amp; Rave · Gear for the night, hands free</title>
+<meta name="description" content="The D&amp;R Ravebag, fans and tees. Made for the people who stay until the lights come on. Ships from the Netherlands, VAT included.">
+<!-- Preview build: keep out of search until launch. Remove this line (and robots.txt Disallow) on the live domain. -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://dreamandrave.ganendrabn.workers.dev/">
+<link rel="apple-touch-icon" href="/assets/media/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dream &amp; Rave">
+<meta property="og:title" content="Dream &amp; Rave · Gear for the night, hands free">
+<meta property="og:description" content="The D&amp;R Ravebag, fans and tees. Made for the people who stay until the lights come on. Ships from the Netherlands, VAT included.">
+<meta property="og:url" content="https://dreamandrave.ganendrabn.workers.dev/">
+<meta property="og:image" content="https://dreamandrave.ganendrabn.workers.dev/assets/media/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dream &amp; Rave · Gear for the night, hands free">
+<meta name="twitter:description" content="The D&amp;R Ravebag, fans and tees. Made for the people who stay until the lights come on. Ships from the Netherlands, VAT included.">
+<meta name="twitter:image" content="https://dreamandrave.ganendrabn.workers.dev/assets/media/og.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","@id":"https://dreamandrave.ganendrabn.workers.dev/#org","name":"Dream & Rave","alternateName":"D&R","url":"https://dreamandrave.ganendrabn.workers.dev/","logo":"https://dreamandrave.ganendrabn.workers.dev/assets/media/apple-touch-icon.png","email":"info@dreamandrave.com","vatID":"NL865821392B01","address":{"@type":"PostalAddress","addressCountry":"NL"},"sameAs":["https://www.instagram.com/dreamandraveofficial/","https://www.tiktok.com/@dreamandraveofficial"]},
+{"@type":"WebSite","@id":"https://dreamandrave.ganendrabn.workers.dev/#site","url":"https://dreamandrave.ganendrabn.workers.dev/","name":"Dream & Rave","publisher":{"@id":"https://dreamandrave.ganendrabn.workers.dev/#org"},"inLanguage":"en"}]}</script>
+<link rel="preload" as="image" href="/assets/media/hero-photo-2.jpg">
 </head>
 <body data-page="home">
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro__bar"><img src="/assets/media/logo.svg" alt="" width="58" height="36"><span class="intro__line"><i></i></span><span class="intro__n">000</span></div>
+  <div class="intro__stack">
+    <img src="/assets/media/scene-flash.webp" alt="" style="--x:8%;--y:14%;--w:20vw">
+    <img src="/assets/media/scene-crowd.webp" alt="" style="--x:62%;--y:8%;--w:16vw">
+    <img src="/assets/media/scene-arms.webp" alt="" style="--x:30%;--y:52%;--w:18vw">
+    <img src="/assets/media/scene-hands.webp" alt="" style="--x:74%;--y:46%;--w:17vw">
+    <img src="/assets/media/scene-sea.webp" alt="" style="--x:16%;--y:66%;--w:22vw">
+    <img src="/assets/media/scene-fan.webp" alt="" style="--x:48%;--y:20%;--w:16vw">
+    <img class="intro__last" src="/assets/media/hero-photo-2.jpg" alt="" style="--x:41%;--y:34%;--w:18vw">
+  </div>
+  <button class="intro__skip" type="button">Skip</button>
+</div>
+<script>if(sessionStorage.getItem('dr-intro')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('no-intro');</script>
 <main id="main">
   <section class="hero" aria-label="Intro">
     <div class="hero__media">
-      <video autoplay muted loop playsinline preload="metadata" poster="/assets/media/hero-1.jpg"><source src="/assets/media/hero-1.mp4" type="video/mp4"></video>
-      <video autoplay muted loop playsinline preload="none" poster="/assets/media/hero-2.jpg"><source src="/assets/media/hero-2.mp4" type="video/mp4"></video>
-      <video autoplay muted loop playsinline preload="none" poster="/assets/media/hero-3.jpg"><source src="/assets/media/hero-3.mp4" type="video/mp4"></video>
+      <img src="/assets/media/hero-photo-1.jpg" alt="" width="900" height="1557" fetchpriority="high">
+      <img src="/assets/media/hero-photo-2.jpg" alt="" width="900" height="880" fetchpriority="high">
+      <img src="/assets/media/hero-photo-3.jpg" alt="" width="900" height="1199">
     </div>
-    <h1 class="hero__type"><span>Hands free.</span><span>Fully in it.</span><span>We move.</span></h1>
-    <span class="label hero__coords">128 BPM<br>03:40 AM</span>
+    <h1 class="hero__type"><span>Hands free.</span><span>Fully in it.</span></h1>
     <div class="hero__copy">
-      <div class="hero__meta">
-        <span class="label signal">Freedom in Motion · Drop 001</span>
-        <a class="link-u" href="/shop">Enter <span aria-hidden="true">→</span></a>
-      </div>
+      <span class="label">Drop 001</span>
+      <a class="link-u" href="/shop">Enter</a>
     </div>
-  </section>
-
-  <div class="ticker" aria-hidden="true"><div class="ticker__track">
-    <span>Born from rave culture</span><span><b>⛓</b></span><span>Sector 01 · Amsterdam</span><span><b>⛓</b></span><span>Hands free all night</span><span><b>⛓</b></span><span>Ships from NL</span><span><b>⛓</b></span><span>Drop 002 · Tees</span><span><b>⛓</b></span>
-    <span>Born from rave culture</span><span><b>⛓</b></span><span>Sector 01 · Amsterdam</span><span><b>⛓</b></span><span>Hands free all night</span><span><b>⛓</b></span><span>Ships from NL</span><span><b>⛓</b></span><span>Drop 002 · Tees</span><span><b>⛓</b></span>
-  </div></div>
-
-  <section class="rouge" id="manifesto">
-    <div class="rouge__img duo"><img src="/assets/media/fan-motion.webp" alt="Fan snapped open, face half in shadow" loading="lazy"></div>
-    <div class="rouge__txt rv">
-      <span class="pill">Manifesto / 01</span>
-      <p class="display-red">We don't sell festival accessories.</p>
-      <p>We make tools for people chasing the night. Phone, water, keys on you. Hands up, eyes open, nothing to hold.</p>
-    </div>
-    <span class="vlabel" aria-hidden="true">Dream &amp; Rave</span>
-    <span class="vlabel vlabel--b" aria-hidden="true">52.3676° N</span>
   </section>
 
   <section class="split" aria-label="Categories">
-    <a class="duo duo--reveal" href="/shop?c=clothes"><img src="/assets/media/tee2-back.webp" alt="Black D&amp;R tee, back graphic of a hooded figure" loading="lazy"><span class="split__t"><span>Clothes</span></span><span class="label split__l">Drop 002</span><span class="label split__r">02 items</span></a>
-    <a class="duo duo--reveal" href="/shop?c=accessories"><img src="/assets/media/bag-detail.webp" alt="The D&amp;R bag with an orange strap and a bottle in its holder" loading="lazy"><span class="split__t"><span>Accessories</span></span><span class="label split__l">Drop 001</span><span class="label split__r">06 items</span></a>
+    <a href="/shop?c=clothes"><img src="/assets/media/scene-duo.webp" alt="Two people in black on the floor, lit from above" loading="lazy"><span class="split__t">Clothes</span></a>
+    <a href="/shop?c=accessories"><img src="/assets/media/scene-bag.webp" alt="The D&amp;R bag slung over a jacket with red linework" loading="lazy"><span class="split__t">Accessories</span></a>
   </section>
 
   <section class="section">
-    <div class="section-head"><h2 class="h-m">New arrival</h2><a class="link-u" href="/shop">See the drop <span aria-hidden="true">→</span></a></div>
+    <div class="section-head"><h2 class="h-m">New arrival</h2><a class="link-u" href="/shop">See the drop</a></div>
     <div class="grid" data-grid="ravebag,ribbon,tee-001,fan-large"></div>
   </section>
 
-  <section class="section" id="scene">
-    <div class="scene-head rv">
-      <div><span class="pill">Scene / 02</span><h2 class="display-red" style="margin-top:18px">From the floor.</h2></div>
-      <p>Nights we were at. People we found at 3am. Shot raw, posted the morning after.</p>
-    </div>
-    <div class="stagger">
-      <figure class="s1 rv duo"><span class="arrow" aria-hidden="true">↗</span><img src="/assets/media/bag-motion.webp" alt="Bag on the hip, strap pulled tight" loading="lazy"></figure>
-      <div class="s2 rv ph">[PHOTO: crowd, flash, motion blur]</div>
-      <figure class="s3 rv duo"><span class="arrow" aria-hidden="true">↗</span><img src="/assets/media/fan-motion.webp" alt="Fan open in front of the chest" loading="lazy"></figure>
-      <figure class="s4 rv duo"><span class="arrow" aria-hidden="true">↗</span><img src="/assets/media/bag-motion-2.webp" alt="Bag worn across the chest" loading="lazy"></figure>
-      <div class="s5 rv ph">[PHOTO: raised hands, warehouse, low light]</div>
-      <div class="s6 rv"><span class="label">Overheard / 04:50</span><p class="h-l" style="margin-top:12px">Sub hit and the whole room dropped.</p></div>
+  <section class="rouge" id="manifesto">
+    <div class="rouge__img duo"><img src="/assets/media/scene-fan.webp" alt="A fan snapped open above the crowd in red light" loading="lazy"></div>
+    <div class="rouge__txt rv">
+      <p class="display-red">We don't sell festival accessories.</p>
+      <p>We make tools for people chasing the night. Phone, water, keys on you. Hands up, nothing to hold.</p>
     </div>
   </section>
 
-  <section class="section" style="padding-top:0">
-    <div class="manifesto-wrap rv">
-      <span class="label">Community / 03</span>
-      <div>
-        <p class="h-l" style="max-width:20ch">Found these two around 3am. Didn't get names. Didn't need to.</p>
-        <p style="margin-top:24px"><a class="link-u" href="https://www.instagram.com/dreamandraveofficial/" rel="noopener">@dreamandraveofficial <span aria-hidden="true">→</span></a></p>
-      </div>
+  <section class="section" id="scene">
+    <div class="section-head"><h2 class="h-m">From the floor</h2><a class="link-u" href="https://www.instagram.com/dreamandraveofficial/" rel="noopener">Instagram</a></div>
+    <div class="stagger">
+      <figure class="s1 rv"><img src="/assets/media/scene-arms.webp" alt="Arms up in front of the booth, red light" loading="lazy"></figure>
+      <figure class="s2 rv"><img src="/assets/media/scene-flash.webp" alt="Flash photo of a packed crowd, motion blur" loading="lazy"></figure>
+      <figure class="s3 rv"><img src="/assets/media/scene-hands.webp" alt="Silhouettes with hands raised against the light" loading="lazy"></figure>
+      <figure class="s4 rv"><img src="/assets/media/scene-crowd.webp" alt="A sea of people under red light" loading="lazy"></figure>
     </div>
   </section>
 </main>

@@ -1,0 +1,5 @@
+# Preview build. Switch to Allow: / and keep the Sitemap line on the live domain.
+User-agent: *
+Disallow: /
+
+Sitemap: https://dreamandrave.ganendrabn.workers.dev/sitemap.xml
